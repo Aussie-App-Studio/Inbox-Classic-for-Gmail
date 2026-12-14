@@ -16,7 +16,38 @@ Bring the calm, focused triage workflow of classic **Google Inbox (2014–2019)*
 5. Click **Load unpacked** and select the unzipped folder.
 6. Open or refresh **[Gmail](https://mail.google.com)** — you're ready to go!
 
-> **Optional Gmail Tip for Classic Bundles:** In Gmail **Settings → Inbox**, uncheck Gmail's native *Promotions*, *Social*, and *Updates* category tabs so those categories flow into your main Inbox as classic expandable inline bundles.
+---
+
+## Setting Up Bundles & Auto-Sorting
+
+Inbox Classic groups related emails into clean, expandable inline bundles directly inside your Inbox. You can set this up in three ways depending on your account:
+
+### 1. Built-in Smart Bundles (Everyone — 30 Seconds)
+**Purchases, Travel, Finance, Updates, and Promotions** work automatically out of the box:
+1. Open Gmail **Settings** (gear icon) → **See all settings** → **Inbox**.
+2. Under **Categories**, uncheck **Promotions**, **Social**, **Updates**, and **Forums** (leaving only **Primary** checked).
+3. Click **Save Changes**.
+
+Those categories will now flow straight into your main Inbox as classic expandable bundles.
+
+### 2. Custom Bundles on Free Gmail (Standard Gmail Filters)
+Works on **any** Gmail account (no paid subscription needed):
+1. Create a Gmail label for the bundle you want (for example, `Newsletters` or `Receipts`).
+2. Hover over that label in the left sidebar and click the **`↑`** arrow (or drag it) to move it into **Bundled in the inbox**.
+3. Create a Gmail filter in **Settings → Filters and Blocked Addresses → Create a new filter**:
+   - Example for Newsletters: **Has the words** `unsubscribe` → **Create filter** → check **Apply the label:** `Newsletters` (leave *Skip the Inbox* **unchecked** so emails appear in the inline bundle!).
+
+### 3. AI Auto-Sorting with Google Workspace Studio *(Optional — Paid Workspace / Education)*
+If you use a paid **Google Workspace** (Business / Enterprise) or **Education** account, **Google Workspace Studio** is included at no extra Gemini add-on cost (as long as your admin has Studio & Gemini enabled). *Standard free `@gmail.com` accounts do not include Workspace Studio — use Option 2 (Gmail Filters) instead.*
+
+To auto-sort incoming mail into your custom bundles using Gemini AI:
+1. Create your target label in Gmail (e.g. `Newsletters`, `Financial`, `Education`) and move it into **Bundled in the inbox** in the sidebar.
+2. Click the **Google Workspace Studio** button in Gmail's top-right header (or visit [studio.workspace.google.com](https://studio.workspace.google.com)).
+3. Click **New flow** and describe your sorting rule in plain English, for example:
+   - **Starter:** *When I receive an email in Gmail*
+   - **Step 1 (Gemini):** *Decide if this email is a newsletter, marketing digest, or mailing list announcement*
+   - **Step 2 (Gmail):** *Apply label `Newsletters`* (keep it in Inbox — do not archive)
+4. Turn the flow **On**. Every matching email will be labeled server-side by Gemini and automatically grouped into its inline bundle in Inbox Classic.
 
 ---
 
