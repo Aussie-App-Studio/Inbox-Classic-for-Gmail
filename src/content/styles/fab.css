@@ -1,0 +1,260 @@
+/* ============================================================================
+ * Classic Google Inbox Floating Compose FAB (+) & Reminder Speed Dial
+ * ============================================================================ */
+
+/* Hide Gmail's big rounded Compose pill in the left sidebar (keep clickable in DOM) */
+.z0 {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.aic {
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Shift Gmail's bottom-right compose popup slightly left so it clears our FAB */
+.dw .nH:not(.nn) > .no {
+  margin-right: 32px;
+}
+
+.ic-fab-stack {
+  position: fixed;
+  right: 28px;
+  bottom: 44px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: right 180ms ease;
+}
+
+.ic-fab-stack.ic-fab-shifted {
+  right: 332px;
+}
+
+.ic-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  user-select: none;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.24),
+    0 2px 4px rgba(0, 0, 0, 0.16);
+  transition:
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    background-color 140ms ease;
+}
+
+.ic-fab:hover {
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.28),
+    0 3px 6px rgba(0, 0, 0, 0.18);
+}
+
+.ic-fab:active {
+  transform: scale(0.94);
+}
+
+/* Iconic Classic Google Inbox Red Compose FAB */
+.ic-fab-compose {
+  width: 56px;
+  height: 56px;
+  background-color: #db4437;
+}
+
+.ic-fab-compose:hover {
+  background-color: #d23f31;
+}
+
+.ic-fab-icon-plus,
+.ic-fab-icon-edit {
+  position: absolute;
+  transition: transform 180ms ease, opacity 160ms ease;
+}
+
+.ic-fab-icon-edit {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.7);
+}
+
+.ic-fab-stack.is-open .ic-fab-icon-plus,
+.ic-fab-compose:hover .ic-fab-icon-plus {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.7);
+}
+
+.ic-fab-stack.is-open .ic-fab-icon-edit,
+.ic-fab-compose:hover .ic-fab-icon-edit {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Blue Reminder Speed Dial FAB (fans out above Compose on hover) */
+.ic-fab-reminder {
+  width: 42px;
+  height: 42px;
+  background-color: #4285f4;
+  opacity: 0;
+  transform: translateY(14px) scale(0.65);
+  pointer-events: none;
+}
+
+.ic-fab-stack.is-open .ic-fab-reminder {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition-delay: 0ms;
+}
+
+.ic-fab-stack.is-open .ic-fab-contact:nth-last-child(1) {
+  transition-delay: 25ms;
+}
+
+.ic-fab-stack.is-open .ic-fab-contact:nth-last-child(2) {
+  transition-delay: 50ms;
+}
+
+.ic-fab-stack.is-open .ic-fab-contact:nth-last-child(3) {
+  transition-delay: 75ms;
+}
+
+.ic-fab-reminder:hover {
+  background-color: #3367d6;
+}
+
+/* Crisp classic Google Inbox tooltip pill to the left of each FAB */
+.ic-fab::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: rgba(33, 33, 33, 0.9);
+  color: #ffffff;
+  font-family: var(--ic-font);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: opacity 130ms ease;
+}
+
+.ic-fab:hover::after {
+  opacity: 1;
+}
+
+/* 3-Contact Speed Dial Stack above Reminder button */
+.ic-speed-dial-contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.75);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.ic-fab-stack.is-open .ic-speed-dial-contacts {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ic-fab-contact {
+  width: 38px;
+  height: 38px;
+  font-family: var(--ic-font);
+  font-size: 15px;
+  font-weight: 500;
+  overflow: visible;
+}
+
+.ic-fab-contact-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Sleek 1-line Quick Reminder Popover */
+@keyframes icPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.ic-quick-reminder-popover {
+  position: absolute;
+  right: 68px;
+  bottom: 72px;
+  width: 290px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: var(--ic-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--ic-border);
+  z-index: 1001;
+  transform-origin: right center;
+  animation: icPopoverIn 150ms var(--ic-ease-spring) both;
+}
+
+.ic-quick-reminder-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ic-quick-reminder-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  font-size: 13.5px;
+  padding: 4px 2px;
+}
+
+.ic-quick-reminder-save {
+  border: none;
+  border-radius: 3px;
+  background-color: #4285f4;
+  color: #ffffff;
+  font-family: var(--ic-font);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.ic-quick-reminder-save:hover {
+  background-color: #3367d6;
+}

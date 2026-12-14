@@ -1,0 +1,26 @@
+{
+  "name": "inbox-classic-gmail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Brave/Chromium MV3 extension bringing classic Google Inbox to Gmail",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "dev:browser": "node scripts/dev-browser.mjs",
+    "inspect:live": "node scripts/inspect-live.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.18",
+    "@types/node": "^22.15.0",
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

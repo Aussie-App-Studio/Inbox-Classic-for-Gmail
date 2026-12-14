@@ -1,0 +1,137 @@
+/* ============================================================================
+ * Classic Google Inbox Design Tokens (Light & Dark)
+ * ============================================================================ */
+
+:root {
+  /* Classic Google Inbox Palette */
+  --ic-font: 'Roboto', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ic-canvas: #eaeaea;
+  --ic-surface: #ffffff;
+  --ic-surface-hover: #fafafa;
+  --ic-surface-selected: #e8f0fe;
+  --ic-border: #e0e0e0;
+  --ic-divider: rgba(0, 0, 0, 0.08);
+  --ic-text-primary: #212121;
+  --ic-text-secondary: #616161;
+  --ic-text-muted: #757575;
+  --ic-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.08);
+  --ic-card-radius: 2px;
+
+  /* Classic Per-View Header Bar Colors */
+  --ic-header-bg: #4285f4;
+  --ic-header-text: #ffffff;
+  --ic-header-search-bg: rgba(255, 255, 255, 0.16);
+  --ic-header-search-focus: #ffffff;
+  --ic-header-shadow: 0 3px 6px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.14);
+
+  /* Classic Bundle / Category Accents */
+  --ic-color-inbox: #4285f4;
+  --ic-color-snoozed: #ef6c00;
+  --ic-color-done: #0f9d58;
+  --ic-color-travel: #9c27b0;
+  --ic-color-purchases: #795548;
+  --ic-color-finance: #689f38;
+  --ic-color-social: #db4437;
+  --ic-color-updates: #ff6839;
+  --ic-color-forums: #3f51b5;
+  --ic-color-promotions: #00bcd4;
+  --ic-color-pin: #4285f4;
+  --ic-color-neutral-header: #455a64;
+
+  /* Classic Material Motion Curves */
+  --ic-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ic-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ic-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Per-View Classic Google Inbox Header Bar Colors */
+html[data-ic-view='inbox'],
+html[data-ic-view='pinned'] {
+  --ic-header-bg: var(--ic-color-inbox);
+}
+
+html[data-ic-view='snoozed'] {
+  --ic-header-bg: var(--ic-color-snoozed);
+}
+
+html[data-ic-view='done'] {
+  --ic-header-bg: var(--ic-color-done);
+}
+
+html[data-ic-view='travel'] {
+  --ic-header-bg: var(--ic-color-travel);
+}
+
+html[data-ic-view='purchases'] {
+  --ic-header-bg: var(--ic-color-purchases);
+}
+
+html[data-ic-view='finance'] {
+  --ic-header-bg: var(--ic-color-finance);
+}
+
+html[data-ic-view='social'] {
+  --ic-header-bg: var(--ic-color-social);
+}
+
+html[data-ic-view='updates'] {
+  --ic-header-bg: var(--ic-color-updates);
+}
+
+html[data-ic-view='forums'] {
+  --ic-header-bg: var(--ic-color-forums);
+}
+
+html[data-ic-view='promotions'] {
+  --ic-header-bg: var(--ic-color-promotions);
+}
+
+html[data-ic-view='drafts'],
+html[data-ic-view='sent'],
+html[data-ic-view='starred'],
+html[data-ic-view='important'],
+html[data-ic-view='scheduled'],
+html[data-ic-view='all'],
+html[data-ic-view='spam'],
+html[data-ic-view='trash'],
+html[data-ic-view='label'],
+html[data-ic-view='search'],
+html[data-ic-view='settings'] {
+  --ic-header-bg: var(--ic-color-neutral-header);
+}
+
+/* Slim Material Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-inline-card-anim,
+  .ic-fab,
+  .ic-fab-stack,
+  .ic-speed-dial-contacts,
+  .ic-palette-backdrop,
+  .ic-palette-dialog,
+  .ic-drawer-backdrop,
+  .ic-drawer-panel,
+  .ic-bundle-menu,
+  tr.zA,
+  tr.ic-bundle-row {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}

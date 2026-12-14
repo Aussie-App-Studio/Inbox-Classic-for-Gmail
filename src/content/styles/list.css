@@ -1,0 +1,746 @@
+/* ============================================================================
+ * Classic Google Inbox Email List Cards, Avatars, Pins, Date Groups & Actions
+ * ============================================================================ */
+
+/* Align top toolbar cleanly with the centered email cards */
+.aeH > .D.E.G-atb {
+  margin: 0 auto !important;
+  max-width: 1120px !important;
+  width: 100% !important;
+  padding: 2px 24px 4px 24px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  opacity: 0.45;
+  transition: opacity 150ms ease;
+}
+
+.aeH > .D.E.G-atb:hover,
+.aeH > .D.E.G-atb:focus-within,
+.aeH > .D.E.G-atb:has(.T-Jo[aria-checked='true']),
+div[role='main']:has(tr.zA.x7) .aeH > .D.E.G-atb,
+div[role='main']:has(.iH) .aeH > .D.E.G-atb,
+div[role='main']:has(.hP) .aeH > .D.E.G-atb {
+  opacity: 1;
+}
+
+html.ic-email-bundling .aKh,
+html.ic-email-bundling .aAA {
+  display: none !important;
+}
+
+.D.E.G-atb::before {
+  box-shadow: none !important;
+}
+
+/* Crisp, sticky, high-contrast toolbar when reading an opened conversation */
+div[role='main']:has(.hP) .aeH > .D.E.G-atb {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 6 !important;
+  max-width: 1072px !important;
+  padding: 6px 12px !important;
+  background-color: var(--ic-canvas) !important;
+  opacity: 1 !important;
+}
+
+div[role='main']:has(.hP) .aeH > .D.E.G-atb .T-I {
+  opacity: 0.86;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+div[role='main']:has(.hP) .aeH > .D.E.G-atb .T-I:hover {
+  opacity: 1;
+}
+/* Side-by-side reading pane fills its column cleanly */
+.bGI:has(.Nr .Nt) > .D.E.G-atb {
+  max-width: none !important;
+  padding-left: 16px !important;
+}
+
+/* Center Gmail category tabs cleanly above cards */
+.aAA {
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+.aKk > tbody,
+.aAA,
+.aRz.J-KU {
+  justify-content: center !important;
+}
+
+/* Centered floating card column like classic Google Inbox */
+div[role='main'] .Cp {
+  max-width: 1120px !important;
+  margin: 0 auto 24px auto !important;
+  padding: 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep card shadows from being clipped by Gmail wrappers */
+.Nu {
+  padding-top: 2px;
+  padding-bottom: 8px;
+  height: auto !important;
+}
+
+/* ============================================================================
+ * Classic 2015 Google Inbox Conversation Card (on Native Gmail Conversation)
+ * ============================================================================ */
+
+@keyframes icConvCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.Bs.nH.iY.bAt,
+.nH.a98.iY {
+  margin: 14px auto 36px auto !important;
+  max-width: 1072px !important;
+  background-color: var(--ic-surface) !important;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.14) !important;
+  border-radius: 3px !important;
+  padding-bottom: 12px !important;
+  animation: icConvCardIn 180ms var(--ic-ease-spring) both;
+}
+
+/* Classic Google Inbox calm subject header */
+div[role='main'] .nH.a98.iY .ha {
+  padding-top: 20px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid var(--ic-divider) !important;
+}
+
+div[role='main'] .ha > .hP {
+  font-family: var(--ic-font) !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  color: var(--ic-text-primary) !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Clean subtle separation between messages in a thread */
+div[role='main'] .nH.a98.iY .h7 + .h7,
+div[role='main'] .nH.a98.iY .kv,
+div[role='main'] .nH.a98.iY .kQ {
+  border-top: 1px solid var(--ic-divider) !important;
+}
+
+div[role='main'] .nH.a98.iY .gD {
+  font-family: var(--ic-font) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+div[role='main'] .nH.a98.iY .a3s {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Clean rounded Material Reply / Reply all / Forward buttons */
+div[role='main'] .nH.a98.iY span.ams {
+  border-radius: 18px !important;
+  font-family: var(--ic-font) !important;
+  font-weight: 500 !important;
+  padding: 0 18px !important;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease !important;
+}
+
+/* Clean elevated native rich-text reply composer inside the card */
+div[role='main'] .nH.a98.iY .M9 {
+  border-radius: 6px !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Native Send & Done (Send & Archive) button inside Gmail's reply composer */
+.ic-native-send-done-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-left: 8px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 18px;
+  background-color: var(--ic-color-done, #0f9d58);
+  color: #ffffff;
+  font-family: var(--ic-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: filter 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+}
+
+.ic-native-send-done-btn:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 1px 4px rgba(15, 157, 88, 0.35);
+}
+
+.ic-native-send-done-btn:active {
+  transform: scale(0.97);
+}
+
+/* Individual email rows styled as classic Google Inbox card slices */
+div[role='main'] tr.zA {
+  position: relative;
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-text-primary) !important;
+  padding: 12px 16px 12px 10px !important;
+  border-bottom: none !important;
+  box-shadow:
+    0 -1px 0 var(--ic-border),
+    0 0 2px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.18) !important;
+  transition:
+    background-color 110ms ease,
+    box-shadow 160ms var(--ic-ease-decelerate),
+    margin-top 200ms var(--ic-ease-spring),
+    transform 190ms var(--ic-ease-standard),
+    opacity 180ms ease;
+}
+
+/* Rounded Material card corners on first & last row of each date group */
+div[role='main'] tr.ic-date-header + tr.zA {
+  border-top-left-radius: 3px !important;
+  border-top-right-radius: 3px !important;
+}
+
+div[role='main'] tr.zA:has(+ tr.ic-date-header),
+div[role='main'] tbody > tr.zA:last-child {
+  border-bottom-left-radius: 3px !important;
+  border-bottom-right-radius: 3px !important;
+}
+
+div[role='main'] tr.zA:hover {
+  background-color: var(--ic-surface-hover) !important;
+  box-shadow:
+    0 -1px 0 var(--ic-border),
+    0 2px 6px rgba(0, 0, 0, 0.2) !important;
+  z-index: 2 !important;
+}
+
+/* Read rows get a whisper-subtle tint so Unread rows (#ffffff) pop cleanly */
+div[role='main'] tr.zA.yO:not(:hover):not(.x7):not(.btb) {
+  background-color: #f7f8fa !important;
+}
+
+/* Smooth slide/fade feedback when marking a row Done */
+div[role='main'] tr.zA.ic-row-clearing {
+  opacity: 0 !important;
+  transform: translateX(36px) !important;
+  background-color: rgba(15, 157, 88, 0.1) !important;
+  pointer-events: none !important;
+  transition:
+    opacity 190ms var(--ic-ease-standard),
+    transform 210ms var(--ic-ease-spring),
+    background-color 120ms ease !important;
+}
+
+/* Trackpad Swipe-to-Done / Swipe-to-Snooze tactile feedback */
+div[role='main'] tr.zA.ic-swiping {
+  transition: none !important;
+  will-change: transform;
+  z-index: 4 !important;
+}
+
+div[role='main'] tr.zA[data-ic-swipe='done'] {
+  box-shadow:
+    inset 4px 0 0 var(--ic-color-done, #0f9d58),
+    0 2px 10px rgba(15, 157, 88, 0.22) !important;
+}
+
+div[role='main'] tr.zA[data-ic-swipe='done'][data-ic-swipe-armed='true'] {
+  background-color: rgba(15, 157, 88, 0.14) !important;
+}
+
+div[role='main'] tr.zA[data-ic-swipe='snooze'] {
+  box-shadow:
+    inset -4px 0 0 var(--ic-color-snoozed, #f59e0b),
+    0 2px 10px rgba(245, 158, 11, 0.22) !important;
+}
+
+div[role='main'] tr.zA[data-ic-swipe='snooze'][data-ic-swipe-armed='true'] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+/* Selected / checked row stands out clearly (hide Gmail's native .PF.xY.PE bar to prevent double border) */
+div[role='main'] tr.zA td.PF.xY.PE {
+  display: none !important;
+}
+
+div[role='main'] tr.zA.x7,
+div[role='main'] tr.zA.btb {
+  background-color: var(--ic-surface-selected) !important;
+  box-shadow:
+    inset 4px 0 0 var(--ic-color-inbox),
+    0 -1px 0 var(--ic-border),
+    0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Clean typography inside rows */
+div[role='main'] tr.zA * {
+  font-family: var(--ic-font);
+  font-size: 13.5px;
+}
+
+/* Hide noisy paperclip & importance chevron markers for uncluttered Inbox look */
+div[role='main'] tr.zA .yE {
+  display: none !important;
+}
+
+/* Subtle 3px left-edge accent on Important rows (without overriding selected blue border) */
+div[role='main'] tr.zA:has(td.WA .pH):not(.x7):not(.btb) {
+  box-shadow:
+    inset 3px 0 0 #f59e0b,
+    0 -1px 0 var(--ic-border),
+    0 0 2px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
+div[role='main'] tr.zA:has(td.WA .pH):not(.x7):not(.btb):hover {
+  box-shadow:
+    inset 3px 0 0 #f59e0b,
+    0 -1px 0 var(--ic-border),
+    0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Hide Importance column at rest; reveal clickable native button in hover bar */
+html.ic-show-avatars div[role='main'] tr.zA:not(:hover) td.WA.xY {
+  display: none !important;
+}
+
+html.ic-show-avatars div[role='main'] tr.zA:hover td.WA.xY {
+  position: absolute !important;
+  right: calc(var(--ic-pin-right, 156px) + 36px) !important;
+  top: 24px !important;
+  transform: translateY(-50%) !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 4 !important;
+}
+
+/* ============================================================================
+ * Sender Avatars + Zero-Stutter Checkbox Swap
+ * ============================================================================ */
+
+html.ic-show-avatars tr.zA td.oZ-x3.xY {
+  position: relative !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Hide Gmail's drag grip dots on avatar cell */
+html.ic-show-avatars tr.zA td.oZ-x3::before {
+  display: none !important;
+}
+
+/* Overlay checkbox absolutely so hovering never shifts row geometry */
+html.ic-show-avatars tr.zA td.oZ-x3 .T-Jo {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  visibility: hidden;
+  z-index: 3;
+}
+
+.ic-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: var(--ic-font);
+  font-size: 15px;
+  font-weight: 500;
+  user-select: none;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.ic-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  box-sizing: border-box;
+}
+
+.ic-avatar-img[data-ic-avatar-kind='icon'] {
+  object-fit: contain;
+  padding: 4px;
+  background-color: #ffffff;
+}
+
+/* Swap avatar -> checkbox on row hover or when row is selected */
+html.ic-show-avatars tr.zA:hover td.oZ-x3 .T-Jo,
+html.ic-show-avatars tr.zA.x7 td.oZ-x3 .T-Jo,
+html.ic-show-avatars tr.zA.aqw td.oZ-x3 .T-Jo,
+html.ic-show-avatars tr.zA td.oZ-x3 .T-Jo[aria-checked='true'] {
+  visibility: visible !important;
+}
+
+html.ic-show-avatars tr.zA:hover td.oZ-x3 .ic-avatar,
+html.ic-show-avatars tr.zA.x7 td.oZ-x3 .ic-avatar,
+html.ic-show-avatars tr.zA.aqw td.oZ-x3 .ic-avatar,
+html.ic-show-avatars tr.zA:has(.T-Jo[aria-checked='true']) td.oZ-x3 .ic-avatar {
+  visibility: hidden !important;
+}
+
+/* ============================================================================
+ * Classic Google Inbox Push-Pin replacing Gmail Stars + Hover Actions Order
+ * ============================================================================ */
+
+/* Inline SVG push-pin mask (zero external image files needed!) */
+div[role='main'] tr.zA td.apU.xY {
+  position: absolute !important;
+  right: 12px !important;
+  top: 24px !important;
+  transform: translateY(-50%) !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 4;
+  transition: right 160ms var(--ic-ease-spring) !important;
+}
+
+div[role='main'] tr.zA td.apU.xY .T-KT::before {
+  content: '' !important;
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: 19px !important;
+  mask-size: 19px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  background-color: var(--ic-text-secondary) !important;
+  background-image: none !important;
+  opacity: 0.75 !important;
+}
+
+/* Pinned (starred) state: classic Inbox Blue pin */
+div[role='main'] tr.zA td.apU.xY .T-KT:not(.aXw)::before {
+  background-color: var(--ic-color-pin) !important;
+  opacity: 1 !important;
+}
+
+/* Hide unpinned pin until hovered */
+div[role='main'] tr.zA:not(:hover) td.apU.xY .T-KT.aXw {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* On hover, slide Pin directly in front of Gmail's hover action bar */
+div[role='main'] tr.zA:hover td.apU.xY {
+  right: var(--ic-pin-right, 156px) !important;
+}
+
+div[role='main'] tr.zA:hover td.apU.xY .T-KT.aXw {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+
+/* Classic Inbox Hover Action Order: Important | Pin | Snooze (.brv) | Trash (.bru) | Done (.brq) | More */
+tr.zA ul.bqY {
+  display: flex !important;
+  align-items: center !important;
+  padding-left: 72px !important;
+}
+
+tr.zA ul.bqY .bqX.brv {
+  order: 1;
+}
+
+tr.zA ul.bqY .bqX.bru {
+  order: 2;
+}
+
+tr.zA ul.bqY .bqX.brq {
+  order: 3;
+  background-image: none !important;
+  position: relative !important;
+}
+
+div[role='main'] tr.zA ul.bqY .bqX.brq::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: 21px !important;
+  height: 21px !important;
+  background-color: var(--ic-text-secondary) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: 21px 21px !important;
+  mask-size: 21px 21px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+
+div[role='main'] tr.zA ul.bqY .bqX.brq:hover::after {
+  background-color: var(--ic-color-done) !important;
+}
+
+tr.zA ul.bqY .ic-row-more-btn {
+  order: 4;
+}
+
+/* Hide Mark-Read/Unread from hover bar (still in More ⋮ menu) for clean 5-icon Inbox bar */
+tr.zA ul.bqY .bqX.brr,
+tr.zA ul.bqY .bqX.SHFPQe {
+  display: none !important;
+}
+
+/* Hide per-row dates when Hide Row Dates is enabled */
+html.ic-hide-row-dates div[role='main'] tr.zA > td.xW.xY {
+  display: none !important;
+}
+
+/* ============================================================================
+ * Full-Width Date Group Header Row (Label Left, Trash + Sweep Far Right)
+ * ============================================================================ */
+
+/* Gmail styles <tr> in its list as flex; make our date header a full-width flex row */
+tr.ic-date-header {
+  display: flex !important;
+  width: 100% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+tr.ic-date-header > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  padding: 20px 6px 8px 16px !important;
+  border: none !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+
+tr.ic-date-header:first-child > td {
+  padding-top: 10px !important;
+}
+
+.ic-date-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 28px;
+}
+
+.ic-date-label {
+  font-family: var(--ic-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ic-text-secondary);
+  letter-spacing: 0.01em;
+}
+
+tr.ic-date-header-pinned .ic-date-label {
+  color: var(--ic-color-pin);
+  font-weight: 600;
+}
+
+tr.ic-date-header-pinned .ic-date-actions {
+  display: none !important;
+}
+
+.ic-date-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 4px;
+}
+
+.ic-group-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-text-secondary);
+  cursor: pointer;
+  opacity: 0.92;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.ic-group-btn:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--ic-text-primary);
+}
+
+.ic-group-btn:active {
+  transform: scale(0.94);
+}
+
+.ic-group-btn.ic-sweep-btn:hover {
+  color: var(--ic-color-done);
+}
+
+.ic-group-btn.ic-trash-btn:hover {
+  color: #d93025;
+}
+
+/* Only show sweep/trash actions in sweepable views */
+html:not(.ic-sweepable-view) .ic-date-actions {
+  display: none !important;
+}
+
+html:not(.ic-trash-on-sweep) .ic-trash-btn {
+  display: none !important;
+}
+
+/* More (⋮) Hover Action Button */
+.ic-row-more-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ic-text-secondary);
+  cursor: pointer;
+}
+
+.ic-row-more-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--ic-text-primary);
+}
+
+/* Clean attachment chips */
+div[role='main'] tr.zA .brc {
+  border-radius: 3px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Opened conversation toolbar: classic Done checkmark instead of Archive box */
+.G-atb .T-I[act='7'] .ar8 {
+  background-image: none !important;
+  background-color: var(--ic-text-secondary) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: 21px 21px !important;
+  mask-size: 21px 21px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+
+.G-atb .T-I[act='7']:hover .ar8 {
+  background-color: var(--ic-color-done) !important;
+}
+
+/* Classic orange clock pill badges on Snoozed items */
+div[role='main'] tr.zA .by1,
+div[role='main'] tr.zA .cL {
+  color: var(--ic-color-snoozed) !important;
+  background-color: rgba(239, 108, 0, 0.11) !important;
+  border-radius: 10px !important;
+  padding: 1px 8px !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+}
+
+/* Opened conversation message Push-Pin replacing Gmail Stars */
+div[role='main'] .zd .T-KT::before {
+  content: '' !important;
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: 19px !important;
+  mask-size: 19px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  background-color: var(--ic-text-secondary) !important;
+  background-image: none !important;
+  opacity: 0.78 !important;
+}
+
+div[role='main'] .zd .T-KT.T-KT-Jp::before,
+div[role='main'] .zd .T-KT[aria-label^='Starred']::before {
+  background-color: var(--ic-color-pin) !important;
+  opacity: 1 !important;
+}
+
+/* Hide "Summarise this email" AI card inside opened conversations when Hide AI is enabled */
+html.ic-hide-ai div[role='main'] .eJPjde,
+html.ic-hide-ai div[role='main'] .DC5CAd {
+  display: none !important;
+}
+
+/* Click-to-copy sender email address inside opened conversations */
+div[role='main'] .go {
+  cursor: pointer;
+}
+
+div[role='main'] .go:hover {
+  text-decoration: underline;
+}
+
+/* Classic Google Inbox Zero-Inbox Sun Illustration */
+.ar4.z .TD > .TC {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Ccircle cx='80' cy='80' r='44' fill='%23fdd835'/%3E%3Cg stroke='%23fbc02d' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='80' y1='10' x2='80' y2='24'/%3E%3Cline x1='80' y1='136' x2='80' y2='150'/%3E%3Cline x1='10' y1='80' x2='24' y2='80'/%3E%3Cline x1='136' y1='80' x2='150' y2='80'/%3E%3Cline x1='30' y1='30' x2='40' y2='40'/%3E%3Cline x1='120' y1='120' x2='130' y2='130'/%3E%3Cline x1='130' y1='30' x2='120' y2='40'/%3E%3Cline x1='40' y1='120' x2='30' y2='130'/%3E%3C/g%3E%3Cpath d='M63 81l12 12 24-24' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center 40px !important;
+  background-size: 160px 160px !important;
+  padding-top: 220px !important;
+  min-height: 280px !important;
+  text-align: center !important;
+  color: var(--ic-text-secondary) !important;
+  font-family: var(--ic-font) !important;
+  font-size: 15px !important;
+}
+
+/* Hide cluttered Gmail footer policy/Powered-by-Google links & "Last account activity" */
+.aeG .aeU,
+.aeG .ae3,
+.l2.pfiaof .aeU,
+.l2.pfiaof .ae3 {
+  display: none !important;
+}

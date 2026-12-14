@@ -1,0 +1,606 @@
+/* ============================================================================
+ * Classic Google Inbox Left Sidebar & Complete Gmail Theme Override
+ * ============================================================================ */
+
+/* Force our Inbox canvas across EVERY Gmail frame/theme wrapper so built-in
+   Gmail themes (dark slate, photos, Material You colors) never bleed through */
+body,
+.wl,
+.bkL,
+.nH.aqk.aql.bkL,
+.bkK > .nH,
+.nH.ar4.z,
+.ar4,
+.AO,
+.Tm.aeJ,
+.aeH,
+.aKh,
+.aRs,
+.aeN,
+.WR.aeN,
+.nH.oy8Mbf.nn.aeN,
+.aqn.aIH.nH.oy8Mbf.apV,
+.nH.bAw.nn,
+.brC-aT5-aOt-Jw,
+div[role='navigation'],
+div[role='main'],
+div[role='complementary'][aria-label='Side panel'] {
+  background: var(--ic-canvas) !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+/* Remove Gmail's outer rounded viewport shell around the message list */
+.bkK > .nH,
+.nH.bkK,
+.aeF {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Neutralize Gmail dark/photo theme white text + drop shadows across ALL sidebar nodes */
+div[role='navigation'] *,
+.aeN *,
+.wT *,
+.zw *,
+.aAw *,
+.byl * {
+  text-shadow: none !important;
+}
+
+/* Fix far-left Mail/Chat/Meet narrow rail so icons & labels are crisp dark gray in Light Mode */
+.aeN.WR.a6o.anZ,
+.aeN.WR.a6o.anZ.nH.oy8Mbf {
+  background-color: var(--ic-canvas) !important;
+  border-right: 1px solid var(--ic-divider) !important;
+}
+
+.aeN.WR.a6o.anZ *,
+.aeN.WR.a6o.anZ .Xa,
+.aeN.WR.a6o.anZ .apW,
+.aeN.WR.a6o.anZ [role='button'],
+.aeN.WR.a6o.anZ span,
+.aeN.WR.a6o.anZ div {
+  color: var(--ic-text-secondary) !important;
+}
+
+.aeN.WR.a6o.anZ .XU,
+.aeN.WR.a6o.anZ .XU * {
+  color: #ffffff !important;
+}
+
+.aeN.WR.a6o.anZ svg {
+  color: var(--ic-text-secondary) !important;
+  fill: var(--ic-text-secondary) !important;
+}
+
+html:not(.ic-dark-mode) .aeN.WR.a6o.anZ .Xa::before,
+html:not(.ic-dark-mode) .aeN.WR.a6o.anZ .apW::before,
+html:not(.ic-dark-mode) .aeN.WR.a6o.anZ .V6 {
+  filter: brightness(0) saturate(100%) opacity(0.68) !important;
+}
+
+/* Hide noisy unread counters on sidebar folders/labels (classic Inbox simplicity) */
+.bsU {
+  display: none !important;
+}
+
+/* Crisp readable sidebar typography overriding light/dark Gmail themes */
+:is(.wT, .aqn, .aeN) .TO .nU,
+:is(.wT, .aqn, .aeN) .TO .nU > .n0,
+:is(.wT, .aqn, .aeN) .TO .nU > a,
+:is(.wT, .aqn, .aeN) .TO.NQ .nU > .n0,
+:is(.wT, .aqn, .aeN) .TO.NQ .nU > a,
+:is(.wT, .aqn, .aeN) .TO a,
+:is(.wT, .aqn, .aeN) .TO span,
+:is(.wT, .aqn, .aeN) .ah9 > .CJ,
+:is(.wT, .aqn, .aeN) .n3 > .CL > .CK,
+:is(.wT, .aqn, .aeN) .aAv,
+:is(.wT, .aqn, .aeN) .aAw span,
+:is(.wT, .aqn, .aeN) .zw .TO .nU > a {
+  color: #424242 !important;
+  font-family: var(--ic-font) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+}
+
+:is(.wT, .aqn, .aeN) .TO.nZ .nU > .n0,
+:is(.wT, .aqn, .aeN) .TO.nZ .nU > a,
+:is(.wT, .aqn, .aeN) .TO.nZ a,
+:is(.wT, .aqn, .aeN) .TO.nZ span {
+  color: var(--ic-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+/* Labels "+" create button & More/Less chevrons */
+:is(.wT, .aqn, .aeN) .aAw svg,
+:is(.wT, .aqn, .aeN) .aAw [role='button'],
+:is(.wT, .aqn, .aeN) .n6 .J-Ke,
+:is(.wT, .aqn, .aeN) .n6 svg {
+  color: var(--ic-text-secondary) !important;
+  fill: var(--ic-text-secondary) !important;
+}
+
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .aAw [role='button'],
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .aAw [role='button']::before,
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .aAu,
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .n6 .TH,
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .n6 .G-asx,
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .TO .pM::before,
+html:not(.ic-dark-mode) :is(.wT, .aqn, .aeN) .TO .afM {
+  filter: brightness(0) saturate(100%) opacity(0.62) !important;
+}
+
+/* Hide Gmail's native Snoozed row so our ordered Snoozed row (order 2) never duplicates */
+:is(.wT, .aqn, .aeN) .aim:has(.aHS-bu1) {
+  display: none !important;
+}
+
+/* ============================================================================
+ * Theme-Independent Classic SVG Mask Icons for Native Gmail Sidebar Rows
+ * ============================================================================ */
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon] {
+  position: relative !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon] > svg,
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon] > img {
+  display: none !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon]::before {
+  content: '' !important;
+  display: block !important;
+  width: 22px !important;
+  height: 22px !important;
+  background-color: var(--ic-text-secondary) !important;
+  background-image: none !important;
+  -webkit-mask-size: 22px 22px !important;
+  mask-size: 22px 22px !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  opacity: 1 !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='inbox']::before {
+  background-color: var(--ic-color-inbox) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5a2 2 0 0 0-2-2zm0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19v10z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='snoozed']::before {
+  background-color: var(--ic-color-snoozed) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='purchases']::before {
+  background-color: var(--ic-color-purchases) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2c0 .55.45 1 1 1s1-.45 1-1V8h4v2c0 .55.45 1 1 1s1-.45 1-1V8h2v12z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='social']::before {
+  background-color: var(--ic-color-social) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='updates']::before {
+  background-color: var(--ic-color-updates) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='forums']::before {
+  background-color: var(--ic-color-forums) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='promotions']::before {
+  background-color: var(--ic-color-promotions) !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='drafts']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='sent']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='scheduled']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 11.5l-4-2.5v5l4-2.5zm5.5-5.5V4h-2v2H6V4H4v2H2v14h20V6h-2zM4 18V8h16v10H4z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 11.5l-4-2.5v5l4-2.5zm5.5-5.5V4h-2v2H6V4H4v2H2v14h20V6h-2zM4 18V8h16v10H4z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='starred']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'/%3E%3C/svg%3E") !important;
+}
+
+:is(.wT, .aqn, .aeN) .qj[data-ic-icon='important']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z'/%3E%3C/svg%3E") !important;
+}
+
+.aeN .qj[data-ic-icon='all']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/%3E%3C/svg%3E") !important;
+}
+
+.aeN .qj[data-ic-icon='spam']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM12 17.3c-.72 0-1.3-.58-1.3-1.3s.58-1.3 1.3-1.3 1.3.58 1.3 1.3-.58 1.3-1.3 1.3zm1-4.3h-2V7h2v6z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM12 17.3c-.72 0-1.3-.58-1.3-1.3s.58-1.3 1.3-1.3 1.3.58 1.3 1.3-.58 1.3-1.3 1.3zm1-4.3h-2V7h2v6z'/%3E%3C/svg%3E") !important;
+}
+
+.aeN .qj[data-ic-icon='trash']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E") !important;
+}
+
+.aeN .qj[data-ic-icon='chats']::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E") !important;
+}
+
+/* Subtle classic Inbox sidebar row hover/active states */
+.TK .TO {
+  border-radius: 2px !important;
+  margin-right: 8px !important;
+  background-color: transparent !important;
+}
+
+.TK .TO:hover {
+  background-color: rgba(0, 0, 0, 0.055) !important;
+}
+
+.TK .TO.nZ,
+.TK .TO.NQ,
+.TK .TO.ol {
+  background-color: rgba(0, 0, 0, 0.075) !important;
+}
+
+.ic-sidebar-list {
+  display: flex !important;
+  flex-direction: column !important;
+  padding-top: 8px !important;
+}
+
+/* Extension-injected classic nav rows (Done, Travel, Finance) */
+.ic-nav-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Clean Inbox divider right below Done */
+.ic-nav-row.ic-nav-done {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.ic-nav-row.ic-nav-done::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 20px;
+  bottom: -9px;
+  height: 1px;
+  background-color: var(--ic-divider);
+}
+
+.ic-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 36px;
+  padding: 0 12px 0 16px;
+  margin-right: 8px;
+  border-radius: 2px;
+  text-decoration: none !important;
+  color: #424242 !important;
+  font-family: var(--ic-font);
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.ic-nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.055);
+}
+
+.ic-nav-row.ic-nav-active .ic-nav-link {
+  background-color: rgba(0, 0, 0, 0.075);
+  color: var(--ic-text-primary) !important;
+  font-weight: 700;
+}
+
+/* Classic Google Inbox breathing room for top 3 items + colored active text */
+.aim[data-ic-gmail-nav='inbox'] .TO,
+.ic-nav-row.ic-nav-snoozed .ic-nav-link,
+.ic-nav-row.ic-nav-done .ic-nav-link {
+  height: 40px !important;
+  min-height: 40px !important;
+}
+
+.aim[data-ic-gmail-nav='inbox'] .TO.nZ .n0,
+.aim[data-ic-gmail-nav='inbox'] .TO.nZ a {
+  color: var(--ic-color-inbox) !important;
+}
+
+.ic-nav-row.ic-nav-snoozed.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-snoozed) !important;
+}
+
+.ic-nav-row.ic-nav-done.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-done) !important;
+}
+
+.ic-nav-row.ic-nav-reminders.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-inbox) !important;
+}
+
+.ic-nav-row.ic-nav-travel.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-travel) !important;
+}
+
+.ic-nav-row.ic-nav-purchases.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-purchases) !important;
+}
+
+.ic-nav-row.ic-nav-finance.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-finance) !important;
+}
+
+.ic-nav-row.ic-nav-updates.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-updates) !important;
+}
+
+.ic-nav-row.ic-nav-promotions.ic-nav-active .ic-nav-link {
+  color: var(--ic-color-promotions) !important;
+}
+
+.ic-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ic-nav-icon-done {
+  color: var(--ic-color-done);
+}
+
+.ic-nav-icon-snoozed {
+  color: var(--ic-color-snoozed);
+}
+
+.ic-nav-icon-travel {
+  color: var(--ic-color-travel);
+}
+
+.ic-nav-icon-finance {
+  color: var(--ic-color-finance);
+}
+
+.ic-nav-icon-reminders {
+  color: var(--ic-color-inbox);
+}
+
+.ic-nav-icon-someday {
+  color: var(--ic-color-snoozed);
+}
+
+.ic-nav-icon-saved {
+  color: var(--ic-color-inbox);
+}
+
+.ic-nav-icon-purchases {
+  color: var(--ic-color-purchases);
+}
+
+.ic-nav-icon-updates {
+  color: var(--ic-color-updates);
+}
+
+.ic-nav-icon-promotions {
+  color: var(--ic-color-promotions);
+}
+
+.ic-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Optional Gmail de-clutter toggles */
+html.ic-hide-ai [data-ic-gmail-nav='ai-inbox'],
+html.ic-hide-ai [data-tooltip='AI Inbox'],
+html.ic-hide-ai [aria-label='Ask Gemini'] {
+  display: none !important;
+}
+
+html.ic-hide-all-mail [data-ic-gmail-nav='all'],
+html.ic-hide-all-mail .aim:has(.aHS-aHO) {
+  display: none !important;
+}
+
+html.ic-hide-meet-chat .aeN.WR.a6o.anZ,
+html.ic-hide-meet-chat [aria-label='Chat'],
+html.ic-hide-meet-chat [aria-label='Meet'] {
+  display: none !important;
+}
+
+/* Focus / Zen Triage Mode (Z): tuck away sidebars & right rail */
+html.ic-zen-mode .aeN,
+html.ic-zen-mode .aqn,
+html.ic-zen-mode div[role='navigation'],
+html.ic-zen-mode .bAw,
+html.ic-zen-mode div[role='complementary'] {
+  display: none !important;
+}
+
+/* Hide duplicate upper category rows when Bundled in the inbox is active */
+html.ic-email-bundling .byl .aim[data-ic-gmail-nav='purchases'],
+html.ic-email-bundling .byl .aim[data-ic-gmail-nav='updates'],
+html.ic-email-bundling .byl .aim[data-ic-gmail-nav='promotions'],
+html.ic-email-bundling .byl .aim[data-ic-gmail-nav='social'],
+html.ic-email-bundling .byl .aim[data-ic-gmail-nav='forums'] {
+  display: none !important;
+}
+
+/* Blend Gmail's far-right Calendar/Keep/Tasks side panel rail seamlessly into canvas */
+.bAw,
+.bAw .brC-aT5-aOt-Jw {
+  background-color: var(--ic-canvas) !important;
+  border-left: 1px solid var(--ic-divider) !important;
+}
+
+.bAw .brC-aT5-aOt-awd-avS-dD,
+.bAw .bse-bvF-JX-axQ-avS {
+  background-color: transparent !important;
+}
+
+/* ============================================================================
+ * Bundled in the Inbox / Unbundled Sidebar Sections
+ * ============================================================================ */
+
+.ic-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 4px 20px;
+  font-family: var(--ic-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5f6368;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ic-section-header:hover {
+  color: var(--ic-text-primary);
+}
+
+.ic-section-header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ic-section-chevron {
+  display: inline-flex;
+  transition: transform 140ms ease;
+}
+
+.ic-section-header[aria-expanded='false'] .ic-section-chevron {
+  transform: rotate(-90deg);
+}
+
+.ic-section-dropzone {
+  outline: 2px dashed var(--ic-color-inbox);
+  outline-offset: -2px;
+  background-color: rgba(66, 133, 244, 0.08) !important;
+  border-radius: 4px;
+}
+
+.ic-label-toggle-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.zw .TO:hover .ic-label-toggle-btn,
+.ic-nav-row:hover .ic-label-toggle-btn,
+.ic-label-toggle-btn:focus-visible {
+  opacity: 0.85;
+}
+
+.ic-label-toggle-btn:hover {
+  opacity: 1 !important;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.ic-section-hidden {
+  display: none !important;
+}
+
+/* Compact 34px user-label rows (prevents 54px vertical bloat) */
+.zw .TO {
+  display: flex !important;
+  align-items: center !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.zw .TO > .TN {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 34px !important;
+}
+
+.zw .TO .ic-label-toggle-btn {
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.ic-section-empty-hint {
+  padding: 4px 14px 8px 34px;
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--ic-text-muted);
+  user-select: none;
+}
+
+/* Muted live count pill on Someday & Saved sidebar items */
+.ic-nav-badge {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--ic-text-secondary);
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+html.ic-dark-mode .ic-nav-badge {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--ic-text-secondary);
+}

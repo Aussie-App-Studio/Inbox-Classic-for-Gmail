@@ -1,0 +1,199 @@
+/* ============================================================================
+ * Classic Google Inbox Top Header Bar & Pinned Switch
+ * ============================================================================ */
+
+.nH.w-asV.aiw {
+  position: relative !important;
+  z-index: 12 !important;
+}
+
+header[role='banner'] {
+  background-color: var(--ic-header-bg) !important;
+  box-shadow: var(--ic-header-shadow) !important;
+  transition: background-color 180ms ease;
+  z-index: 12 !important;
+}
+
+html.ic-hide-ai header[role='banner'] [aria-label='Ask Gemini'],
+html.ic-hide-ai header[role='banner'] .Zmxtcf,
+html.ic-hide-ai header[role='banner'] .e5IPTd,
+html.ic-hide-ai header[role='banner'] .XyWBof {
+  display: none !important;
+}
+
+html.ic-hide-meet-chat header[role='banner'] .bGJ,
+html.ic-hide-meet-chat header[role='banner'] [aria-label^='Status:'] {
+  display: none !important;
+}
+
+/* Header icons & controls in crisp white (except our Pinned toggle thumb icon) */
+header[role='banner'] svg:not(.ic-pinned-toggle svg) {
+  color: var(--ic-header-text) !important;
+  fill: var(--ic-header-text) !important;
+}
+
+header[role='banner'] [role='button']:not(form[role='search'] *) span,
+header[role='banner'] .lJradf,
+header[role='banner'] .lJradf *,
+header[role='banner'] .C2Qm1d,
+header[role='banner'] .uJfPte,
+header[role='banner'] .X72uL {
+  color: var(--ic-header-text) !important;
+  opacity: 1 !important;
+}
+
+/* Replace Gmail logo image with classic Inbox view title */
+header[role='banner'] a[aria-label='Gmail'][data-ic-title] {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  text-decoration: none !important;
+  min-width: 112px;
+}
+
+header[role='banner'] a[aria-label='Gmail'][data-ic-title] img {
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none;
+}
+
+header[role='banner'] a[aria-label='Gmail'][data-ic-title]::after {
+  content: attr(data-ic-title);
+  color: var(--ic-header-text);
+  font-family: var(--ic-font);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+/* Classic translucent search bar in the blue header */
+header[role='banner'] form[role='search'] {
+  background-color: var(--ic-header-search-bg) !important;
+  border-radius: 3px !important;
+  max-width: 720px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+header[role='banner'] form[role='search'] input {
+  color: var(--ic-header-text) !important;
+}
+
+header[role='banner'] form[role='search'] input::placeholder {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+header[role='banner'] form[role='search']:focus-within {
+  background-color: var(--ic-header-search-focus) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+header[role='banner'] form[role='search']:focus-within input {
+  color: #212121 !important;
+}
+
+header[role='banner'] form[role='search']:focus-within input::placeholder {
+  color: #757575 !important;
+}
+
+header[role='banner'] form[role='search']:focus-within svg {
+  color: #5f6368 !important;
+  fill: #5f6368 !important;
+}
+
+/* Pure Material magnifying glass in Search bar when Hide AI is enabled */
+html.ic-hide-ai header[role='banner'] form[role='search'] button[aria-label='Search mail'] svg {
+  visibility: hidden !important;
+}
+
+html.ic-hide-ai header[role='banner'] form[role='search'] button[aria-label='Search mail']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background-color: var(--ic-header-text);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 20px 20px;
+  mask-size: 20px 20px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}
+
+html.ic-hide-ai header[role='banner'] form[role='search']:focus-within button[aria-label='Search mail']::after {
+  background-color: #5f6368;
+}
+
+html.ic-dark-mode.ic-hide-ai header[role='banner'] form[role='search']:focus-within button[aria-label='Search mail']::after {
+  background-color: #e8eaed;
+}
+
+/* Classic Google Inbox Pinned Toggle Switch */
+.ic-pinned-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  width: 44px;
+  height: 22px;
+  margin-right: 14px;
+  padding: 0;
+  border: none;
+  border-radius: 11px;
+  background-color: rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 180ms ease;
+  flex-shrink: 0;
+}
+
+.ic-pinned-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.48);
+}
+
+.ic-pinned-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.ic-pinned-toggle-thumb {
+  position: absolute;
+  left: -1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #616161;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+  transform: translateX(0);
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1), color 180ms ease;
+}
+
+.ic-pinned-toggle-thumb svg {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+
+.ic-pinned-toggle[aria-checked='true'] {
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.ic-pinned-toggle[aria-checked='true'] .ic-pinned-toggle-thumb {
+  transform: translateX(22px);
+  color: var(--ic-color-pin);
+}

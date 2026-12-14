@@ -1,0 +1,356 @@
+/* ============================================================================
+ * Focus Triage Sprint Mode (HUD + Header Pill + Row Dimming)
+ * ============================================================================ */
+
+.ic-triage-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 12px;
+  margin-right: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--ic-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+}
+
+.ic-triage-header-btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.ic-triage-header-btn.is-active {
+  background-color: #ffffff;
+  color: var(--ic-color-inbox);
+  border-color: #ffffff;
+  font-weight: 600;
+}
+
+.ic-triage-hud {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 980;
+  width: min(820px, calc(100vw - 32px));
+  background-color: var(--ic-surface);
+  color: var(--ic-text-primary);
+  border: 1px solid var(--ic-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  font-family: var(--ic-font);
+}
+
+html.ic-dark-mode .ic-triage-hud {
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+}
+
+.ic-triage-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  flex-wrap: wrap;
+}
+
+.ic-triage-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ic-triage-badge {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ic-color-inbox);
+}
+
+.ic-triage-counter {
+  font-size: 12.5px;
+  color: var(--ic-text-secondary);
+}
+
+.ic-triage-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ic-triage-keys[hidden] {
+  display: none !important;
+}
+
+.ic-triage-key-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ic-border);
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.ic-triage-key-btn:hover {
+  border-color: var(--ic-color-inbox);
+  background-color: rgba(66, 133, 244, 0.1);
+}
+
+.ic-triage-key-btn kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background-color: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  font-family: var(--ic-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ic-text-secondary);
+}
+
+.ic-triage-exit-btn {
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--ic-border);
+  background: transparent;
+  color: var(--ic-text-secondary);
+  font-family: var(--ic-font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ic-triage-exit-btn:hover {
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-text-primary);
+}
+
+.ic-triage-progress {
+  height: 3px;
+  width: 100%;
+  background-color: var(--ic-divider);
+}
+
+.ic-triage-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--ic-color-done, #0f9d58);
+  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Softly dim non-active rows during Focus Triage Sprint */
+html.ic-triage-active div[role='main'] tr.zA:not(.ic-triage-current) {
+  opacity: 0.34 !important;
+}
+
+html.ic-triage-active div[role='main'] tr.zA.ic-triage-current {
+  opacity: 1 !important;
+}
+
+/* ============================================================================
+ * Hover Sender Mini-Card & VIP Sender Highlight
+ * ============================================================================ */
+
+div[role='main'] tr.zA[data-ic-vip='true'] td.oZ-x3::after {
+  content: '★';
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--ic-surface);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ic-sender-card {
+  position: fixed;
+  z-index: 990;
+  width: 300px;
+  background-color: var(--ic-surface);
+  color: var(--ic-text-primary);
+  border: 1px solid var(--ic-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+  font-family: var(--ic-font);
+  overflow: hidden;
+  animation: icMsgFadeIn 140ms ease both;
+}
+
+html.ic-dark-mode .ic-sender-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.56);
+}
+
+.ic-sender-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.ic-sender-card-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--ic-color-inbox);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ic-sender-card-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.ic-sender-card-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ic-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ic-sender-card-email {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  margin-top: 2px;
+  border: none;
+  background: transparent;
+  color: var(--ic-text-secondary);
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ic-sender-card-email:hover {
+  color: var(--ic-color-inbox);
+  text-decoration: underline;
+}
+
+.ic-sender-card-vip {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 14px;
+  border: 1px solid var(--ic-border);
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-text-secondary);
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ic-sender-card-vip:hover {
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.ic-sender-card-vip.is-vip {
+  border-color: rgba(245, 158, 11, 0.55);
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+}
+
+html.ic-dark-mode .ic-sender-card-vip.is-vip {
+  background-color: rgba(251, 191, 36, 0.2);
+  color: #fbbf24;
+}
+
+.ic-sender-card-recent {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.ic-sender-card-section-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--ic-text-muted);
+  margin-bottom: 6px;
+}
+
+.ic-sender-card-thread {
+  display: block;
+  width: 100%;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  font-size: 12.5px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ic-sender-card-thread:hover {
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-color-inbox);
+}
+
+.ic-sender-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8px 14px;
+}
+
+.ic-sender-card-action {
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--ic-border);
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-color-inbox);
+  font-family: var(--ic-font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ic-sender-card-action:hover {
+  border-color: var(--ic-color-inbox);
+  background-color: rgba(66, 133, 244, 0.1);
+}

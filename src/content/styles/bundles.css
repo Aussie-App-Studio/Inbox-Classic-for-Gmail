@@ -1,0 +1,285 @@
+/* ============================================================================
+ * Classic Google Inbox Inline Expandable Bundles
+ * ============================================================================ */
+
+@keyframes icBundleMemberIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icMenuPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Zero <style> tag leaks: hide collapsed bundled members via single attribute */
+tr.zA[data-ic-bundled='true'] {
+  display: none !important;
+}
+
+/* Bundle Header Row */
+tr.ic-bundle-row {
+  display: flex !important;
+  width: 100% !important;
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-text-primary) !important;
+  border-bottom: none !important;
+  box-shadow:
+    0 -1px 0 var(--ic-border),
+    0 0 2px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.18) !important;
+  cursor: pointer;
+  transition: background-color 110ms ease, margin 140ms ease;
+}
+
+tr.ic-bundle-row:hover {
+  background-color: var(--ic-surface-hover) !important;
+  z-index: 2;
+}
+
+tr.ic-bundle-row:focus-visible {
+  outline: 2px solid var(--ic-color-inbox);
+  outline-offset: -2px;
+}
+
+tr.ic-bundle-row > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  padding: 10px 14px 10px 18px !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+.ic-bundle-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+}
+
+.ic-bundle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.ic-bundle-title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 150px;
+  max-width: 220px;
+  flex-shrink: 0;
+}
+
+.ic-bundle-title {
+  font-family: var(--ic-font);
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ic-bundle-title.is-unread {
+  font-weight: 700;
+}
+
+.ic-bundle-count {
+  font-family: var(--ic-font);
+  font-size: 13px;
+  color: var(--ic-text-secondary);
+}
+
+.ic-bundle-senders {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ic-font);
+  font-size: 13.5px;
+  color: var(--ic-text-secondary);
+}
+
+.ic-bundle-sender-unread {
+  font-weight: 700;
+  color: var(--ic-text-primary);
+}
+
+.ic-bundle-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+tr.ic-bundle-row:hover .ic-bundle-actions,
+tr.ic-bundle-row:focus-within .ic-bundle-actions,
+tr.ic-bundle-row.is-expanded .ic-bundle-actions {
+  opacity: 1;
+}
+
+.ic-bundle-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-text-secondary);
+  cursor: pointer;
+}
+
+.ic-bundle-action-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--ic-text-primary);
+}
+
+.ic-bundle-action-btn.ic-bundle-sweep:hover {
+  color: var(--ic-color-done);
+}
+
+.ic-bundle-action-btn.ic-bundle-trash:hover {
+  color: #d93025;
+}
+
+html:not(.ic-trash-on-sweep) .ic-bundle-trash {
+  display: none !important;
+}
+
+/* ============================================================================
+ * Expanded Inline Bundle Card Group (Classic Google Inbox feel)
+ * ============================================================================ */
+
+tr.ic-bundle-row.is-expanded {
+  margin-top: 10px !important;
+  border-radius: 2px 2px 0 0;
+  box-shadow:
+    inset 3px 0 0 var(--ic-color-inbox),
+    0 -1px 0 var(--ic-border),
+    0 3px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+tr.zA[data-ic-bundle-member-open='true'] {
+  display: flex !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  box-shadow:
+    inset 3px 0 0 var(--ic-color-inbox),
+    0 -1px 0 var(--ic-border),
+    0 2px 5px rgba(0, 0, 0, 0.16) !important;
+  animation: icBundleMemberIn 170ms var(--ic-ease-spring) both;
+}
+
+html.ic-dark-mode .ic-bundle-action-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Floating Bundle ⋮ Action Dropdown Menu */
+.ic-bundle-menu {
+  position: fixed;
+  z-index: 1200;
+  min-width: 176px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background-color: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  transform-origin: top right;
+  animation: icMenuPopIn 140ms var(--ic-ease-spring) both;
+}
+
+.ic-bundle-menu-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  font-size: 13px;
+  text-align: left;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.ic-bundle-menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+html.ic-dark-mode .ic-bundle-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.ic-bundle-menu-divider {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--ic-divider);
+}
+
+/* Bundle Quiet Hours */
+tr.ic-bundle-row[data-ic-quiet-hidden='true'] {
+  display: none !important;
+}
+
+tr.ic-quiet-hours-row {
+  display: flex !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+tr.ic-quiet-hours-row > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  padding: 12px 0 !important;
+  border: none !important;
+  text-align: center;
+}
+
+.ic-quiet-hours-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background-color: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  font-family: var(--ic-font);
+  font-size: 12.5px;
+  color: var(--ic-text-secondary);
+}
+
+.ic-quiet-show-btn {
+  border: none;
+  background: transparent;
+  color: var(--ic-color-inbox);
+  font-family: var(--ic-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}

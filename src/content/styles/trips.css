@@ -1,0 +1,86 @@
+/* ============================================================================
+ * Classic Google Inbox Rich Trips Grouping Banner
+ * ============================================================================ */
+
+tr.ic-trip-card-row {
+  display: flex !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+tr.ic-trip-card-row > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  padding: 6px 0 10px 0 !important;
+  border: none !important;
+}
+
+.ic-trip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background-color: var(--ic-surface);
+  border-left: 4px solid var(--ic-color-travel);
+  box-shadow: var(--ic-card-shadow);
+  font-family: var(--ic-font);
+}
+
+.ic-trip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--ic-color-travel);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ic-trip-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ic-trip-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ic-text-primary);
+}
+
+.ic-trip-sub {
+  font-size: 12.5px;
+  color: var(--ic-text-secondary);
+  margin-top: 2px;
+}
+
+.ic-trip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ic-trip-chip {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--ic-border);
+  background-color: var(--ic-canvas);
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ic-trip-chip:hover {
+  border-color: var(--ic-color-travel);
+}

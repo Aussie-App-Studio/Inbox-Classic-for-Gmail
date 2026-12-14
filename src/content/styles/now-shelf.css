@@ -1,0 +1,149 @@
+/* ============================================================================
+ * Live "Now" Shelf (Time-sensitive 2FA, Meetings, Deliveries, Flights, Bills)
+ * ============================================================================ */
+
+tr.ic-now-shelf-row {
+  display: flex !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+tr.ic-now-shelf-row > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  padding: 6px 0 10px 0 !important;
+  border: none !important;
+}
+
+.ic-now-shelf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px 2px;
+  font-family: var(--ic-font);
+}
+
+.ic-now-shelf-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--ic-color-inbox);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.ic-now-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 260px;
+  background-color: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.ic-now-card:hover {
+  border-color: var(--ic-color-inbox);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+}
+
+.ic-now-card.ic-now-kind-code {
+  border-left: 3px solid var(--ic-color-inbox);
+}
+
+.ic-now-card.ic-now-kind-meeting {
+  border-left: 3px solid #0f9d58;
+}
+
+.ic-now-card.ic-now-kind-delivery {
+  border-left: 3px solid #8d6e63;
+}
+
+.ic-now-card.ic-now-kind-flight {
+  border-left: 3px solid #9c27b0;
+}
+
+.ic-now-card.ic-now-kind-bill {
+  border-left: 3px solid #f59e0b;
+}
+
+.ic-now-card-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px 7px 10px;
+  border: none;
+  background: transparent;
+  color: var(--ic-text-primary);
+  font-family: var(--ic-font);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.ic-now-card-icon {
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ic-now-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ic-now-card-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ic-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-now-card-sub {
+  font-size: 11px;
+  color: var(--ic-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-now-card-dismiss {
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ic-now-card-dismiss:hover {
+  background-color: var(--ic-surface-hover);
+  color: var(--ic-text-primary);
+}
+
+/* Order Smart Story accent */
+.ic-order-card-row .ic-trip-card {
+  border-left-color: #795548;
+}
+
+.ic-order-card-row .ic-trip-icon {
+  background-color: #795548;
+}

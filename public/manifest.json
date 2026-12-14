@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Inbox Classic for Gmail",
+  "version": "0.1.0",
+  "description": "Faithful classic Google Inbox experience for Gmail — fast, modular, event-driven.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://dns.google/*",
+    "https://t3.gstatic.com/*",
+    "https://gravatar.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Inbox Classic for Gmail",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/mail/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://mail.google.com/mail/*"],
+      "js": ["gmail-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

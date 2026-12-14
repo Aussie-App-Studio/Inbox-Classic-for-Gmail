@@ -1,0 +1,101 @@
+/* ============================================================================
+ * Classic Google Inbox Hybrid Reminders (Self-Email + Local Quick Reminders)
+ * ============================================================================ */
+
+.ic-reminder-avatar {
+  background-color: #4285f4 !important;
+  color: #ffffff !important;
+}
+
+.ic-reminder-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background-color: rgba(66, 133, 244, 0.14);
+  color: #1967d2;
+  font-family: var(--ic-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+html.ic-dark-mode .ic-reminder-badge {
+  background-color: rgba(138, 180, 248, 0.18);
+  color: #8ab4f8;
+}
+
+tr.ic-local-reminder-row {
+  display: flex !important;
+  width: 100% !important;
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-text-primary) !important;
+  box-shadow:
+    0 -1px 0 var(--ic-border),
+    0 0 2px rgba(0, 0, 0, 0.12),
+    0 2px 4px rgba(0, 0, 0, 0.18) !important;
+}
+
+tr.ic-local-reminder-row > td {
+  display: block !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  padding: 10px 14px 10px 18px !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+.ic-local-reminder-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.ic-local-reminder-text {
+  flex: 1;
+  font-family: var(--ic-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ic-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ic-local-reminder-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ic-local-reminder-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ic-text-secondary);
+  cursor: pointer;
+}
+
+.ic-local-reminder-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--ic-text-primary);
+}
+
+.ic-local-reminder-pin.is-pinned {
+  color: var(--ic-color-pin);
+}
+
+.ic-local-reminder-done:hover {
+  color: var(--ic-color-done);
+}
+
+html.ic-dark-mode .ic-local-reminder-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+}

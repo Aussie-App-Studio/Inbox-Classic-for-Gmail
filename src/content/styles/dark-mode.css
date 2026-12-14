@@ -1,0 +1,349 @@
+/* ============================================================================
+ * 2-Layer Dark Mode (Clean Token Surfaces + Scoped Invert for Gmail Internals)
+ * ============================================================================ */
+
+html.ic-dark-mode {
+  --ic-canvas: #18191c;
+  --ic-surface: #24262b;
+  --ic-surface-hover: #2d3036;
+  --ic-surface-selected: #1c2e4a;
+  --ic-border: #363940;
+  --ic-divider: rgba(255, 255, 255, 0.09);
+  --ic-text-primary: #e8eaed;
+  --ic-text-secondary: #a1a7b0;
+  --ic-text-muted: #80868b;
+  --ic-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+
+  /* Vibrant sidebar & bundle category accents in Dark Mode */
+  --ic-color-inbox: #5c9dff;
+  --ic-color-snoozed: #ffa726;
+  --ic-color-done: #4caf50;
+  --ic-color-travel: #ba68c8;
+  --ic-color-purchases: #a1887f;
+  --ic-color-finance: #8bc34a;
+  --ic-color-social: #ef5350;
+  --ic-color-updates: #ff8a65;
+  --ic-color-forums: #7986cb;
+  --ic-color-promotions: #4dd0e1;
+  --ic-color-pin: #62abf5;
+  --ic-color-neutral-header: #263238;
+  --ic-header-search-bg: rgba(255, 255, 255, 0.12);
+  --ic-header-search-focus: #2b2e34;
+}
+
+/* Keep Dark Mode per-view header bar colors deep and comfortable */
+html.ic-dark-mode[data-ic-view='inbox'],
+html.ic-dark-mode[data-ic-view='pinned'] {
+  --ic-header-bg: #1f4e99;
+}
+html.ic-dark-mode[data-ic-view='snoozed'] {
+  --ic-header-bg: #a84900;
+}
+html.ic-dark-mode[data-ic-view='done'] {
+  --ic-header-bg: #0b6e3d;
+}
+html.ic-dark-mode[data-ic-view='travel'] {
+  --ic-header-bg: #6a1b7a;
+}
+html.ic-dark-mode[data-ic-view='purchases'] {
+  --ic-header-bg: #52382e;
+}
+html.ic-dark-mode[data-ic-view='finance'] {
+  --ic-header-bg: #476e24;
+}
+html.ic-dark-mode[data-ic-view='social'] {
+  --ic-header-bg: #9c2d23;
+}
+html.ic-dark-mode[data-ic-view='updates'] {
+  --ic-header-bg: #b8421f;
+}
+html.ic-dark-mode[data-ic-view='forums'] {
+  --ic-header-bg: #2b3882;
+}
+html.ic-dark-mode[data-ic-view='promotions'] {
+  --ic-header-bg: #007d8c;
+}
+
+/* Pause transitions briefly while copying text in light mode */
+html.ic-copying,
+html.ic-copying * {
+  transition: none !important;
+}
+
+/* Hide OneGoogle iframes during first-load dm=1 reload to prevent white flash */
+iframe[data-ic-dark-pending='true'] {
+  visibility: hidden !important;
+}
+
+html.ic-dark-mode header[role='banner'] form[role='search']:focus-within input {
+  color: #e8eaed !important;
+}
+
+html.ic-dark-mode header[role='banner'] form[role='search']:focus-within input::placeholder {
+  color: #9aa0a6 !important;
+}
+
+html.ic-dark-mode header[role='banner'] form[role='search']:focus-within svg {
+  color: #e8eaed !important;
+  fill: #e8eaed !important;
+}
+
+/* Dark mode email row typography & controls */
+html.ic-dark-mode div[role='main'] tr.zA.yO:not(:hover):not(.x7):not(.btb) {
+  background-color: #1e2025 !important;
+}
+
+html.ic-dark-mode div[role='main'] tr.zA .y2,
+html.ic-dark-mode div[role='main'] tr.zA .xW {
+  color: var(--ic-text-secondary) !important;
+}
+
+html.ic-dark-mode div[role='main'] tr.zA .y6,
+html.ic-dark-mode div[role='main'] tr.zA .zF,
+html.ic-dark-mode div[role='main'] tr.zA .yP {
+  color: var(--ic-text-primary) !important;
+}
+
+html.ic-dark-mode div[role='main'] tr.zA:has(td.WA .pH):not(.x7):not(.btb) {
+  box-shadow:
+    inset 3px 0 0 #fbbf24,
+    0 -1px 0 var(--ic-border),
+    0 0 2px rgba(0, 0, 0, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.ic-dark-mode tr.zA:hover td.WA.xY .pH-A7 {
+  filter: invert(0.86);
+}
+
+/* Invert Gmail's dark hover-action & toolbar icons cleanly in dark mode */
+html.ic-dark-mode tr.zA ul.bqY .bqX:not(.ic-row-more-btn):not(.brq),
+html.ic-dark-mode .G-atb .T-I-J3:not(.ar8),
+html.ic-dark-mode .G-atb .asa,
+html.ic-dark-mode .G-atb .G-asx,
+html.ic-dark-mode .G-atb .T-Jo,
+html.ic-dark-mode .G-atb .J-JN-M-I-Jm,
+html.ic-dark-mode .G-atb .J-JN-M-I-JG,
+html.ic-dark-mode .G-atb .amF,
+html.ic-dark-mode .G-atb .adj,
+html.ic-dark-mode .G-atb .adk,
+html.ic-dark-mode .G-atb .mA,
+html.ic-dark-mode .G-atb .aBS,
+html.ic-dark-mode .G-atb .K0,
+html.ic-dark-mode .G-atb .h0,
+html.ic-dark-mode .G-atb .akh {
+  filter: invert(0.86);
+}
+
+html.ic-dark-mode .G-atb .Dj {
+  color: var(--ic-text-secondary) !important;
+}
+
+/* Attachment chips & inline row action chips (Unsubscribe / RSVP) in Dark Mode */
+html.ic-dark-mode tr.zA .brc {
+  background-color: #2f3239 !important;
+  border-color: #444851 !important;
+  color: var(--ic-text-primary) !important;
+}
+
+html.ic-dark-mode tr.zA .brc .brg {
+  color: var(--ic-text-primary) !important;
+}
+
+html.ic-dark-mode div[role='main'] tr.zA .by1,
+html.ic-dark-mode div[role='main'] tr.zA .cL {
+  background-color: rgba(255, 167, 38, 0.16) !important;
+}
+
+html.ic-dark-mode tr.zA .aKS,
+html.ic-dark-mode tr.zA .aJ6,
+html.ic-dark-mode tr.zA .aOd,
+html.ic-dark-mode tr.zA .a4X {
+  color: var(--ic-text-primary) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Sidebar hover states & crisp text in dark mode */
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .TO .nU,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .TO .nU > .n0,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .TO .nU > a,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .TO a,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .TO span,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .ah9 > .CJ,
+html.ic-dark-mode :is(.wT, .aqn, .aeN) .aAv,
+html.ic-dark-mode .ic-nav-link {
+  color: #d2d6dc !important;
+}
+
+html.ic-dark-mode .ic-section-header {
+  color: #9aa0a6 !important;
+}
+
+html.ic-dark-mode .TK .TO:hover,
+html.ic-dark-mode .ic-nav-link:hover,
+html.ic-dark-mode .ic-group-btn:hover,
+html.ic-dark-mode .ic-row-more-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.ic-dark-mode .TK .TO.nZ,
+html.ic-dark-mode .TK .TO.NQ,
+html.ic-dark-mode .ic-nav-row.ic-nav-active .ic-nav-link {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Top list toolbar, category tabs & menus in dark mode */
+html.ic-dark-mode .G-atb,
+html.ic-dark-mode .aeH,
+html.ic-dark-mode .aAy,
+html.ic-dark-mode .aKz,
+html.ic-dark-mode .aKp,
+html.ic-dark-mode .aKo {
+  color: var(--ic-text-secondary) !important;
+}
+
+html.ic-dark-mode .aAy[aria-selected='true'] .aKz {
+  color: #8ab4f8 !important;
+}
+
+html.ic-dark-mode .aAy .aKp::before,
+html.ic-dark-mode .aAy .aKi {
+  filter: invert(0.82);
+}
+
+html.ic-dark-mode .aAy[aria-selected='true'] .aKp::before {
+  filter: none;
+}
+
+html.ic-dark-mode .aeN.WR.a6o.anZ .Xa::before,
+html.ic-dark-mode .aeN.WR.a6o.anZ .apW::before {
+  filter: brightness(0) invert(0.85) !important;
+}
+
+html.ic-dark-mode [role='menu'],
+html.ic-dark-mode [role='listbox'] {
+  background-color: #282a2f !important;
+  color: var(--ic-text-primary) !important;
+  border-color: var(--ic-border) !important;
+}
+
+html.ic-dark-mode [role='menuitem'],
+html.ic-dark-mode [role='menuitemcheckbox'],
+html.ic-dark-mode [role='option'] {
+  color: var(--ic-text-primary) !important;
+}
+
+/* Dark Mode Snooze picker contrast & slim scrollbars */
+html.ic-dark-mode .J-M.brx .J-awr,
+html.ic-dark-mode .J-M.brx .brz {
+  color: #9aa0a6 !important;
+}
+
+html.ic-dark-mode .J-M.brx .J-N-JX,
+html.ic-dark-mode .J-M.brx .bsJ,
+html.ic-dark-mode .J-M.brx .bsK::before {
+  filter: invert(0.86);
+}
+
+html.ic-dark-mode .J-M.brx .J-Kh {
+  border-top-color: var(--ic-border) !important;
+}
+
+html.ic-dark-mode ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+html.ic-dark-mode ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Opened conversation view typography, Reply/Forward bar, and icons in Dark Mode */
+html.ic-dark-mode div[role='main'] .hP,
+html.ic-dark-mode div[role='main'] .gD,
+html.ic-dark-mode div[role='main'] .g2,
+html.ic-dark-mode div[role='main'] .iA {
+  color: var(--ic-text-primary) !important;
+}
+
+html.ic-dark-mode div[role='main'] .go,
+html.ic-dark-mode div[role='main'] .g3,
+html.ic-dark-mode div[role='main'] .hb,
+html.ic-dark-mode div[role='main'] .iw {
+  color: var(--ic-text-secondary) !important;
+}
+
+html.ic-dark-mode .ha .hN,
+html.ic-dark-mode .ha .hO {
+  background-color: #363940 !important;
+  color: var(--ic-text-primary) !important;
+  border-color: var(--ic-border) !important;
+}
+
+html.ic-dark-mode div[role='main'] .btDi4d,
+html.ic-dark-mode div[role='main'] .rT5Apb,
+html.ic-dark-mode div[role='main'] .nr.wR,
+html.ic-dark-mode div[role='main'] .amr,
+html.ic-dark-mode div[role='main'] .amn {
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-text-primary) !important;
+}
+
+html.ic-dark-mode div[role='main'] .amn > .ams,
+html.ic-dark-mode div[role='main'] .btDi4d button,
+html.ic-dark-mode div[role='main'] .nr.wR button {
+  color: var(--ic-text-primary) !important;
+  border-color: var(--ic-border) !important;
+  background-color: transparent !important;
+}
+
+html.ic-dark-mode div[role='main'] .amn > .ams:hover,
+html.ic-dark-mode div[role='main'] .btDi4d button:hover,
+html.ic-dark-mode div[role='main'] .nr.wR button:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.ic-dark-mode .ha .hA,
+html.ic-dark-mode .ha .hB,
+html.ic-dark-mode .ha .T-I-J3,
+html.ic-dark-mode .ade .T-I-J3,
+html.ic-dark-mode .acX .hB,
+html.ic-dark-mode .acX .mD,
+html.ic-dark-mode .acX .T-I-J3,
+html.ic-dark-mode .gE .ajz,
+html.ic-dark-mode div[role='main'] .amn > .ams::before,
+html.ic-dark-mode div[role='main'] .btDi4d svg {
+  filter: invert(0.86);
+}
+
+/* Layer 2: Scoped invert filter for unpredictable Gmail HTML surfaces
+   (sender message bodies, in-thread reply composers, compose dialogs, settings & theme picker) */
+html.ic-dark-mode .a3s,
+html.ic-dark-mode div[role='main'] .M9,
+html.ic-dark-mode [role='dialog']:has(form),
+html.ic-dark-mode .IU {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+
+/* Keep Compose bottom toolbar pinned cleanly inside the filtered dialog */
+html.ic-dark-mode [role='dialog']:has(form) .aDg > .aDj {
+  position: fixed !important;
+  left: 16px !important;
+  right: 16px !important;
+  bottom: 0 !important;
+  width: auto !important;
+}
+
+/* Counter-invert media & our own Send & Done button so photos, logos, and green accent stay true-color */
+html.ic-dark-mode .a3s img,
+html.ic-dark-mode .a3s video,
+html.ic-dark-mode .a3s picture,
+html.ic-dark-mode div[role='main'] .M9 img,
+html.ic-dark-mode div[role='main'] .M9 video,
+html.ic-dark-mode div[role='main'] .M9 picture,
+html.ic-dark-mode div[role='main'] .M9 .ic-native-send-done-btn,
+html.ic-dark-mode [role='dialog']:has(form) img,
+html.ic-dark-mode [role='dialog']:has(form) video,
+html.ic-dark-mode .IU img {
+  filter: invert(1) hue-rotate(180deg);
+}
