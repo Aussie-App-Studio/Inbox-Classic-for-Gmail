@@ -2,7 +2,7 @@
  * Live "Now" Shelf (Time-sensitive 2FA, Meetings, Deliveries, Flights, Bills)
  * ============================================================================ */
 
-tr.ic-now-shelf-row {
+.ic-now-shelf-row {
   display: flex !important;
   width: 100% !important;
   background: transparent !important;
@@ -10,7 +10,7 @@ tr.ic-now-shelf-row {
   box-shadow: none !important;
 }
 
-tr.ic-now-shelf-row > td {
+.ic-now-shelf-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;

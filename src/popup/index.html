@@ -9,200 +9,296 @@
   <body>
     <header class="popup-header">
       <div class="header-top">
-        <h1>Inbox Classic</h1>
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24">
+              <path d="M8 22L32 8l24 14v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V22z" fill="#ffffff" fill-opacity="0.24" />
+              <path d="M8 22l24 15 24-15v30a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V22z" fill="#ffffff" fill-opacity="0.92" />
+              <path d="M25 36.5l-6-6-3.5 3.5L25 43.5 47.5 21 44 17.5z" fill="#1a73e8" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1>Inbox Classic</h1>
+            <span id="save-status" class="sync-pill" aria-live="polite">Live-synced</span>
+          </div>
+        </div>
         <span id="version-badge" class="version-badge">v0.1.0</span>
       </div>
+
       <nav class="tabs" role="tablist">
         <button type="button" class="tab is-active" data-tab="settings" role="tab" aria-selected="true">
           Settings
         </button>
+        <button type="button" class="tab" data-tab="shortcuts" role="tab" aria-selected="false">
+          Shortcuts
+        </button>
         <button type="button" class="tab" data-tab="diagnostics" role="tab" aria-selected="false">
-          Gmail Health
+          Health
         </button>
       </nav>
     </header>
 
-    <main id="panel-settings" class="panel is-active" role="tabpanel">
-      <section class="card">
-        <label class="row">
-          <div class="row-text">
-            <span class="row-title">Classic Inbox preset</span>
-            <span id="preset-status" class="row-sub">On — classic Google Inbox defaults</span>
+    <div class="popup-scroll">
+      <!-- SETTINGS TAB -->
+      <main id="panel-settings" class="panel is-active" role="tabpanel">
+        <!-- Theme Segmented Control -->
+        <section class="card block-card">
+          <div class="block-header">
+            <span class="block-title">Appearance</span>
+            <span class="block-sub">Applies live to Gmail</span>
           </div>
-          <input type="checkbox" id="opt-classicPreset" class="switch" />
-        </label>
-
-        <label class="row select-row">
-          <div class="row-text">
-            <span class="row-title">Theme</span>
-            <span class="row-sub">Applies instantly without reloading Gmail</span>
+          <div class="segmented" role="radiogroup" aria-label="Theme" data-seg-for="themeMode">
+            <button type="button" class="seg-btn" data-value="light" role="radio" aria-checked="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z" />
+              </svg>
+              Light
+            </button>
+            <button type="button" class="seg-btn" data-value="dark" role="radio" aria-checked="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" />
+              </svg>
+              Dark
+            </button>
+            <button type="button" class="seg-btn" data-value="auto" role="radio" aria-checked="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18V4c4.41 0 8 3.59 8 8s-3.59 8-8 8z" />
+              </svg>
+              Auto
+            </button>
           </div>
-          <select id="opt-themeMode">
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-            <option value="auto">Auto (Follow OS)</option>
-          </select>
-        </label>
+        </section>
 
-        <label class="row select-row">
-          <div class="row-text">
-            <span class="row-title">Open emails</span>
-            <span class="row-sub">Smart opens automated mail inline &amp; people in Gmail</span>
+        <!-- Email Reading Mode 2x2 Visual Grid -->
+        <section class="card block-card">
+          <div class="block-header">
+            <span class="block-title">Reading emails</span>
+            <span class="block-sub">How conversations open</span>
           </div>
-          <select id="opt-emailViewMode">
-            <option value="smart">Smart (Auto: inline for automated, Gmail for people)</option>
-            <option value="full">Classic Inbox card (Full Gmail)</option>
-            <option value="inline">Inline quick-peek</option>
-            <option value="side">Right side pane</option>
-          </select>
-        </label>
-
-        <label class="row">
-          <div class="row-text">
-            <span class="row-title">Trash beside Sweep</span>
-            <span class="row-sub">Quick delete button next to Mark all done</span>
+          <div class="mode-grid" role="radiogroup" aria-label="Open emails" data-seg-for="emailViewMode">
+            <button type="button" class="mode-card" data-value="full" role="radio" aria-checked="false">
+              <span class="mode-name">Classic Gmail</span>
+              <span class="mode-desc">Full card &amp; rich formatting</span>
+            </button>
+            <button type="button" class="mode-card" data-value="smart" role="radio" aria-checked="false">
+              <span class="mode-name">Smart Auto</span>
+              <span class="mode-desc">Inline for bots, Gmail for people</span>
+            </button>
+            <button type="button" class="mode-card" data-value="inline" role="radio" aria-checked="false">
+              <span class="mode-name">Inline Peek</span>
+              <span class="mode-desc">Expand directly in list</span>
+            </button>
+            <button type="button" class="mode-card" data-value="side" role="radio" aria-checked="false">
+              <span class="mode-name">Side Pane</span>
+              <span class="mode-desc">Split-screen reading pane</span>
+            </button>
           </div>
-          <input type="checkbox" id="opt-trashOnSweep" class="switch" />
-        </label>
-      </section>
+        </section>
 
-      <details id="customize-section" class="card customize">
-        <summary class="customize-summary">
-          <span>Customize</span>
-          <span id="customize-badge" class="pill">Classic</span>
-        </summary>
-
-        <div class="customize-body">
-          <div class="group-label">Inbox &amp; List</div>
-
-          <label class="row compact">
-            <span class="row-title">Sender avatars</span>
-            <input type="checkbox" id="opt-showAvatars" class="switch" />
+        <!-- Everyday Toggles -->
+        <section class="card">
+          <label class="row">
+            <div class="row-text">
+              <span class="row-title">Classic Inbox preset</span>
+              <span id="preset-status" class="row-sub">On — classic Google Inbox defaults</span>
+            </div>
+            <input type="checkbox" id="opt-classicPreset" class="switch" />
           </label>
 
-          <label class="row compact">
-            <span class="row-title">Gravatar photos (hashes sender email)</span>
-            <input type="checkbox" id="opt-gravatar" class="switch" />
+          <label class="row">
+            <div class="row-text">
+              <span class="row-title">Trash beside Sweep</span>
+              <span class="row-sub">Quick delete icon next to Mark all done</span>
+            </div>
+            <input type="checkbox" id="opt-trashOnSweep" class="switch" />
           </label>
 
-          <label class="row compact">
-            <span class="row-title">Date headers &amp; Sweep</span>
-            <input type="checkbox" id="opt-dateGrouping" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Hide dates on email rows</span>
-            <input type="checkbox" id="opt-hideRowDates" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Pinned toggle in header (I)</span>
-            <input type="checkbox" id="opt-pinnedToggle" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">More (&vellip;) hover action</span>
-            <input type="checkbox" id="opt-rowHoverActions" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Photo attachment thumbnails</span>
-            <input type="checkbox" id="opt-photoThumbnails" class="switch" />
-          </label>
-
-          <div class="group-label">Email Bundling</div>
-
-          <label class="row compact">
-            <span class="row-title">Bundle emails by label</span>
-            <input type="checkbox" id="opt-emailBundling" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Show bundle if only 1 email</span>
-            <input type="checkbox" id="opt-bundleSingleEmails" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Show bundles in Today</span>
-            <input type="checkbox" id="opt-bundleInToday" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Purchases bundle</span>
-            <input type="checkbox" id="opt-bundlePurchases" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Travel bundle</span>
-            <input type="checkbox" id="opt-bundleTravel" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Finance bundle</span>
-            <input type="checkbox" id="opt-bundleFinance" class="switch" />
-          </label>
-
-          <label class="row compact">
-            <span class="row-title">Delivery Windows (9 AM–5 PM, VIP/2FA bypass)</span>
+          <label class="row">
+            <div class="row-text">
+              <span class="row-title">Delivery Windows (9 AM – 5 PM)</span>
+              <span class="row-sub">Hold Promotions/Updates during work; VIP &amp; 2FA bypass</span>
+            </div>
             <input type="checkbox" id="opt-bundleQuietHours" class="switch" />
           </label>
+        </section>
 
-          <p class="row-sub" style="margin: 4px 0 8px;">Tip: Uncheck Gmail's native category tabs in Gmail Settings → Inbox so Promotions, Updates &amp; Social flow into Inbox as classic inline bundles.</p>
+        <!-- Advanced Customization -->
+        <details id="customize-section" class="card customize">
+          <summary class="customize-summary">
+            <div class="customize-left">
+              <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+              </svg>
+              <span>All Preferences</span>
+            </div>
+            <span id="customize-badge" class="pill">Classic</span>
+          </summary>
 
-          <div class="group-label">De-clutter Gmail</div>
+          <div class="customize-body">
+            <div class="group-label">Inbox &amp; List</div>
 
-          <label class="row compact">
-            <span class="row-title">Hide AI Inbox / Gemini</span>
-            <input type="checkbox" id="opt-hideAiInbox" class="switch" />
-          </label>
+            <label class="row compact">
+              <span class="row-title">Sender avatars</span>
+              <input type="checkbox" id="opt-showAvatars" class="switch" />
+            </label>
 
-          <label class="row compact">
-            <span class="row-title">Hide All Mail (use Done)</span>
-            <input type="checkbox" id="opt-hideAllMail" class="switch" />
-          </label>
+            <label class="row compact">
+              <span class="row-title">Gravatar photos</span>
+              <input type="checkbox" id="opt-gravatar" class="switch" />
+            </label>
 
-          <label class="row compact">
-            <span class="row-title">Hide Meet &amp; Chat</span>
-            <input type="checkbox" id="opt-hideMeetChat" class="switch" />
-          </label>
+            <label class="row compact">
+              <span class="row-title">Date headers &amp; Sweep</span>
+              <input type="checkbox" id="opt-dateGrouping" class="switch" />
+            </label>
 
-          <div class="group-label">Reminders</div>
+            <label class="row compact">
+              <span class="row-title">Hide dates on email rows</span>
+              <input type="checkbox" id="opt-hideRowDates" class="switch" />
+            </label>
 
-          <label class="row select-row">
-            <span class="row-title">Self-email detection</span>
-            <select id="opt-reminderTreatment">
-              <option value="containing-word">Subject has "Reminder"</option>
-              <option value="all">All self-emails</option>
-              <option value="none">Off</option>
-            </select>
-          </label>
+            <label class="row compact">
+              <span class="row-title">Pinned toggle in header</span>
+              <input type="checkbox" id="opt-pinnedToggle" class="switch" />
+            </label>
 
-          <label class="row select-row">
-            <span class="row-title">Quick-add backend</span>
-            <select id="opt-quickReminderMode">
-              <option value="gmail-sync">Send via Gmail (phone sync)</option>
-              <option value="local">Local in Brave (instant)</option>
-            </select>
-          </label>
+            <label class="row compact">
+              <span class="row-title">More (&vellip;) hover action</span>
+              <input type="checkbox" id="opt-rowHoverActions" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Photo attachment thumbnails</span>
+              <input type="checkbox" id="opt-photoThumbnails" class="switch" />
+            </label>
+
+            <div class="group-label">Email Bundling</div>
+
+            <label class="row compact">
+              <span class="row-title">Bundle emails by label</span>
+              <input type="checkbox" id="opt-emailBundling" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Show bundle if only 1 email</span>
+              <input type="checkbox" id="opt-bundleSingleEmails" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Show bundles inside Today</span>
+              <input type="checkbox" id="opt-bundleInToday" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Purchases bundle</span>
+              <input type="checkbox" id="opt-bundlePurchases" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Travel bundle</span>
+              <input type="checkbox" id="opt-bundleTravel" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Finance bundle</span>
+              <input type="checkbox" id="opt-bundleFinance" class="switch" />
+            </label>
+
+            <div class="group-label">De-clutter Gmail</div>
+
+            <label class="row compact">
+              <span class="row-title">Hide AI Inbox / Gemini</span>
+              <input type="checkbox" id="opt-hideAiInbox" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Hide All Mail (use Done)</span>
+              <input type="checkbox" id="opt-hideAllMail" class="switch" />
+            </label>
+
+            <label class="row compact">
+              <span class="row-title">Hide Meet &amp; Chat</span>
+              <input type="checkbox" id="opt-hideMeetChat" class="switch" />
+            </label>
+
+            <div class="group-label">Reminders</div>
+
+            <label class="row select-row compact">
+              <span class="row-title">Self-email detection</span>
+              <select id="opt-reminderTreatment">
+                <option value="containing-word">Subject has "Reminder"</option>
+                <option value="all">All self-emails</option>
+                <option value="none">Off</option>
+              </select>
+            </label>
+
+            <label class="row select-row compact">
+              <span class="row-title">Quick-add backend</span>
+              <select id="opt-quickReminderMode">
+                <option value="gmail-sync">Gmail (phone sync)</option>
+                <option value="local">Local (instant)</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </main>
+
+      <!-- SHORTCUTS TAB -->
+      <section id="panel-shortcuts" class="panel" role="tabpanel" hidden>
+        <div class="card shortcut-card">
+          <div class="shortcut-row">
+            <span class="shortcut-label">Command Palette</span>
+            <kbd>Ctrl + K</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Return to Inbox from email</span>
+            <kbd>Esc</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Send &amp; Done (Archive)</span>
+            <kbd>Ctrl + Shift + Enter</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Zero-Inbox Triage Deck</span>
+            <kbd>Shift + Space</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Focus / Zen Mode</span>
+            <kbd>Z</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Pin / Unpin hovered email</span>
+            <kbd>P</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Toggle Pinned-only view</span>
+            <kbd>I</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Quick Reminder</span>
+            <kbd>T</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span class="shortcut-label">Filter all mail from sender</span>
+            <kbd>Alt + Click</kbd>
+          </div>
         </div>
-      </details>
+        <p class="hint-note">
+          Tip: Trackpad swipe right on any email row to mark <strong>Done (Archive)</strong>, or swipe left to <strong>Snooze</strong>.
+        </p>
+      </section>
 
-      <p class="row-sub" style="margin: 6px 2px 2px; text-align: center;">Ctrl+K Palette &middot; Shift+Space Triage &middot; Z Focus &middot; P Pin &middot; I Pinned &middot; T Reminder</p>
-
-      <footer class="popup-footer">
-        <span id="save-status" class="save-status" aria-live="polite">Live-synced to Gmail</span>
-      </footer>
-    </main>
-
-    <section id="panel-diagnostics" class="panel" role="tabpanel" hidden>
-      <div class="card diag-card">
-        <div class="diag-toolbar">
-          <div id="diag-summary" class="diag-summary">Open Gmail and click Run Check</div>
-          <button type="button" id="btn-run-diag" class="primary-btn">Run Check</button>
+      <!-- HEALTH / DIAGNOSTICS TAB -->
+      <section id="panel-diagnostics" class="panel" role="tabpanel" hidden>
+        <div class="card diag-card">
+          <div class="diag-toolbar">
+            <div id="diag-summary" class="diag-summary">Open Gmail and click Run Check</div>
+            <button type="button" id="btn-run-diag" class="primary-btn">Run Check</button>
+          </div>
+          <div id="diag-list" class="diag-list"></div>
         </div>
-        <div id="diag-list" class="diag-list"></div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <script type="module" src="./popup.ts"></script>
   </body>

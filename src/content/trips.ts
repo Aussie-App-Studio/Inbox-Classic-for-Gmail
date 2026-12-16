@@ -133,8 +133,8 @@ export function syncTrips(): void {
           ]),
         ]);
 
-        const orderTr = createEl('tr', `${TRIP_CARD_CLASS} ${ORDER_CARD_CLASS}`, { 'data-ic-owned': 'true' }, [
-          createEl('td', '', { colspan: '99' }, [orderCard]),
+        const orderTr = createEl('div', `${TRIP_CARD_CLASS} ${ORDER_CARD_CLASS}`, { 'data-ic-owned': 'true' }, [
+          createEl('div', 'ic-row-cell', {}, [orderCard]),
         ]);
         tbody.prepend(orderTr);
       }
@@ -174,8 +174,8 @@ export function syncTrips(): void {
       ]),
     ]);
 
-    const tr = createEl('tr', TRIP_CARD_CLASS, { 'data-ic-owned': 'true' }, [
-      createEl('td', '', { colspan: '99' }, [card]),
+    const tr = createEl('div', TRIP_CARD_CLASS, { 'data-ic-owned': 'true' }, [
+      createEl('div', 'ic-row-cell', {}, [card]),
     ]);
     tbody.prepend(tr);
   }

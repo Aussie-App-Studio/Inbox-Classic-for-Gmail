@@ -360,7 +360,7 @@ function createBundleRow(
   group: BundleGroup,
   container: HTMLElement,
   onToggleExpand: () => void,
-): HTMLTableRowElement {
+): HTMLElement {
   const expanded = expandedBundles.has(group.label);
 
   const iconWrap = createEl(
@@ -437,9 +437,9 @@ function createBundleRow(
     actions,
   ]);
 
-  const td = createEl('td', '', { colspan: '99' }, [inner]);
+  const td = createEl('div', 'ic-row-cell', {}, [inner]);
   const tr = createEl(
-    'tr',
+    'div',
     `${BUNDLE_ROW_CLASS}${expanded ? ' is-expanded' : ''}`,
     {
       tabindex: '0',
@@ -480,7 +480,7 @@ function createBundleRow(
 }
 
 export function clearBundles(): void {
-  for (const el of document.querySelectorAll(`tr.${BUNDLE_ROW_CLASS}`)) {
+  for (const el of document.querySelectorAll(`.${BUNDLE_ROW_CLASS}`)) {
     el.remove();
   }
   for (const row of document.querySelectorAll(`tr.zA[${BUNDLED_ATTR}], tr.zA[${BUNDLE_OPEN_MEMBER_ATTR}]`)) {
@@ -492,7 +492,7 @@ export function clearBundles(): void {
 
 export function syncBundles(options: ExtensionOptions, onRerun: () => void): void {
   // Always strip previous bundle header rows before re-evaluating cleanly
-  for (const el of document.querySelectorAll(`tr.${BUNDLE_ROW_CLASS}`)) {
+  for (const el of document.querySelectorAll(`.${BUNDLE_ROW_CLASS}`)) {
     el.remove();
   }
 
@@ -609,7 +609,7 @@ export function syncBundles(options: ExtensionOptions, onRerun: () => void): voi
     }
 
     tbody.querySelectorAll('.ic-quiet-hours-row').forEach((el) => el.remove());
-    const quietCount = tbody.querySelectorAll('tr.ic-bundle-row[data-ic-quiet-hidden="true"]').length;
+    const quietCount = tbody.querySelectorAll('.ic-bundle-row[data-ic-quiet-hidden="true"]').length;
     if (quietCount > 0) {
       const showBtn = createEl('button', 'ic-quiet-show-btn', { type: 'button' }, ['Peek now']);
       showBtn.addEventListener('click', (e) => {
@@ -622,8 +622,8 @@ export function syncBundles(options: ExtensionOptions, onRerun: () => void): voi
         `Delivery Window: ${quietCount} ${quietCount === 1 ? 'bundle' : 'bundles'} arriving at 5:00 PM (VIPs & 2FA bypass) · `,
         showBtn,
       ]);
-      const quietRow = createEl('tr', 'ic-quiet-hours-row', { 'data-ic-owned': 'true' }, [
-        createEl('td', '', { colspan: '99' }, [pill]),
+      const quietRow = createEl('div', 'ic-quiet-hours-row', { 'data-ic-owned': 'true' }, [
+        createEl('div', 'ic-row-cell', {}, [pill]),
       ]);
       tbody.appendChild(quietRow);
     }

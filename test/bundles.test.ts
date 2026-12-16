@@ -55,7 +55,7 @@ describe('bundles & inline expansion', () => {
     const rerun = (): void => syncBundles(DEFAULT_OPTIONS, rerun);
     rerun();
 
-    const bundleRow = document.querySelector<HTMLElement>('tr.ic-bundle-row')!;
+    const bundleRow = document.querySelector<HTMLElement>('.ic-bundle-row')!;
     expect(bundleRow).not.toBeNull();
     expect(bundleRow.getAttribute('data-ic-bundle-label')).toBe('Promotions');
     expect(bundleRow.querySelector('.ic-bundle-count')?.textContent).toBe('(2)');
@@ -68,7 +68,7 @@ describe('bundles & inline expansion', () => {
 
     // Click to expand inline
     bundleRow.click();
-    const expandedHeader = document.querySelector<HTMLElement>('tr.ic-bundle-row')!;
+    const expandedHeader = document.querySelector<HTMLElement>('.ic-bundle-row')!;
     expect(expandedHeader.getAttribute('data-ic-bundle-expanded')).toBe('true');
     expect(document.getElementById('p1')?.getAttribute('data-ic-bundle-member-open')).toBe('true');
     expect(document.getElementById('p2')?.getAttribute('data-ic-bundle-member-open')).toBe('true');
@@ -125,7 +125,7 @@ describe('bundles & inline expansion', () => {
     `;
 
     syncBundles({ ...DEFAULT_OPTIONS, bundleInToday: true }, () => {});
-    const rows = Array.from(document.querySelectorAll('tbody > tr'));
+    const rows = Array.from(document.querySelectorAll('tbody > *'));
     expect(rows[0].classList.contains('ic-date-header')).toBe(true);
     expect(rows[1].classList.contains('ic-bundle-row')).toBe(true);
     expect(rows[2].id).toBe('loose-row');

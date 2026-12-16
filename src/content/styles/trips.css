@@ -2,7 +2,7 @@
  * Classic Google Inbox Rich Trips Grouping Banner
  * ============================================================================ */
 
-tr.ic-trip-card-row {
+.ic-trip-card-row {
   display: flex !important;
   width: 100% !important;
   background: transparent !important;
@@ -10,7 +10,7 @@ tr.ic-trip-card-row {
   box-shadow: none !important;
 }
 
-tr.ic-trip-card-row > td {
+.ic-trip-card-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;

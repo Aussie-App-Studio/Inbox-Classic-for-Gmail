@@ -30,7 +30,7 @@ tr.zA[data-ic-bundled='true'] {
 }
 
 /* Bundle Header Row */
-tr.ic-bundle-row {
+.ic-bundle-row {
   display: flex !important;
   width: 100% !important;
   background-color: var(--ic-surface) !important;
@@ -44,17 +44,17 @@ tr.ic-bundle-row {
   transition: background-color 110ms ease, margin 140ms ease;
 }
 
-tr.ic-bundle-row:hover {
+.ic-bundle-row:hover {
   background-color: var(--ic-surface-hover) !important;
   z-index: 2;
 }
 
-tr.ic-bundle-row:focus-visible {
+.ic-bundle-row:focus-visible {
   outline: 2px solid var(--ic-color-inbox);
   outline-offset: -2px;
 }
 
-tr.ic-bundle-row > td {
+.ic-bundle-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;
@@ -134,9 +134,9 @@ tr.ic-bundle-row > td {
   transition: opacity 120ms ease;
 }
 
-tr.ic-bundle-row:hover .ic-bundle-actions,
-tr.ic-bundle-row:focus-within .ic-bundle-actions,
-tr.ic-bundle-row.is-expanded .ic-bundle-actions {
+.ic-bundle-row:hover .ic-bundle-actions,
+.ic-bundle-row:focus-within .ic-bundle-actions,
+.ic-bundle-row.is-expanded .ic-bundle-actions {
   opacity: 1;
 }
 
@@ -174,7 +174,7 @@ html:not(.ic-trash-on-sweep) .ic-bundle-trash {
  * Expanded Inline Bundle Card Group (Classic Google Inbox feel)
  * ============================================================================ */
 
-tr.ic-bundle-row.is-expanded {
+.ic-bundle-row.is-expanded {
   margin-top: 10px !important;
   border-radius: 2px 2px 0 0;
   box-shadow:
@@ -241,18 +241,18 @@ html.ic-dark-mode .ic-bundle-menu-item:hover {
 }
 
 /* Bundle Quiet Hours */
-tr.ic-bundle-row[data-ic-quiet-hidden='true'] {
+.ic-bundle-row[data-ic-quiet-hidden='true'] {
   display: none !important;
 }
 
-tr.ic-quiet-hours-row {
+.ic-quiet-hours-row {
   display: flex !important;
   width: 100% !important;
   background: transparent !important;
   border: none !important;
 }
 
-tr.ic-quiet-hours-row > td {
+.ic-quiet-hours-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   padding: 12px 0 !important;

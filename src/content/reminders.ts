@@ -198,7 +198,7 @@ function applySelfEmailReminderStyle(row: HTMLElement): void {
 function createLocalReminderRow(
   item: LocalReminder,
   onMutate: () => void,
-): HTMLTableRowElement {
+): HTMLElement {
   const avatar = createEl('div', 'ic-avatar ic-reminder-avatar', {}, [createReminderIcon(18)]);
   const badgeText = item.kind === 'followup' ? 'Follow-up' : 'Reminder';
   const badge = createEl(
@@ -248,9 +248,9 @@ function createLocalReminderRow(
     createEl('div', 'ic-local-reminder-actions', {}, [pinBtn, doneBtn]),
   ]);
 
-  const td = createEl('td', '', { colspan: '99' }, [inner]);
+  const td = createEl('div', 'ic-row-cell', {}, [inner]);
   const tr = createEl(
-    'tr',
+    'div',
     LOCAL_REMINDER_CLASS,
     {
       'data-ic-owned': 'true',
@@ -319,7 +319,7 @@ export function syncReminders(options: ExtensionOptions, onMutate: () => void): 
   }
 
   // 2. Render due local reminders at the top of Inbox (or Pinned view if pinned)
-  for (const existing of document.querySelectorAll(`tr.${LOCAL_REMINDER_CLASS}`)) {
+  for (const existing of document.querySelectorAll(`.${LOCAL_REMINDER_CLASS}`)) {
     existing.remove();
   }
 

@@ -31,14 +31,18 @@ const BOOL_IDS: Array<keyof ExtensionOptions> = [
   'hideMeetChat',
 ];
 
-function getInput(key: keyof ExtensionOptions): HTMLInputElement {
-  return document.getElementById(`opt-${key}`) as HTMLInputElement;
+let currentThemeMode: ThemeMode = 'light';
+let currentEmailViewMode: EmailViewMode = 'full';
+let saveBadgeTimer: ReturnType<typeof setTimeout> | null = null;
+
+function getInput(key: keyof ExtensionOptions): HTMLInputElement | null {
+  return document.getElementById(`opt-${key}`) as HTMLInputElement | null;
 }
 
 function getSelect(
-  key: 'reminderTreatment' | 'quickReminderMode' | 'themeMode' | 'emailViewMode',
-): HTMLSelectElement {
-  return document.getElementById(`opt-${key}`) as HTMLSelectElement;
+  key: 'reminderTreatment' | 'quickReminderMode',
+): HTMLSelectElement | null {
+  return document.getElementById(`opt-${key}`) as HTMLSelectElement | null;
 }
 
 function resolveDark(mode: ThemeMode): boolean {
@@ -49,15 +53,31 @@ function resolveDark(mode: ThemeMode): boolean {
   return false;
 }
 
+function syncSegmentedGroup(groupKey: 'themeMode' | 'emailViewMode', activeValue: string): void {
+  const group = document.querySelector<HTMLElement>(`[data-seg-for="${groupKey}"]`);
+  if (!group) return;
+  for (const btn of group.querySelectorAll<HTMLButtonElement>('[data-value]')) {
+    const selected = btn.dataset.value === activeValue;
+    btn.classList.toggle('is-selected', selected);
+    btn.setAttribute('aria-checked', String(selected));
+  }
+}
+
 function renderOptions(opts: ExtensionOptions): void {
   for (const key of BOOL_IDS) {
     const el = getInput(key);
     if (el) el.checked = Boolean(opts[key]);
   }
-  getSelect('themeMode').value = opts.themeMode;
-  getSelect('emailViewMode').value = opts.emailViewMode;
-  getSelect('reminderTreatment').value = opts.reminderTreatment;
-  getSelect('quickReminderMode').value = opts.quickReminderMode;
+
+  currentThemeMode = opts.themeMode;
+  currentEmailViewMode = opts.emailViewMode;
+  syncSegmentedGroup('themeMode', opts.themeMode);
+  syncSegmentedGroup('emailViewMode', opts.emailViewMode);
+
+  const remSel = getSelect('reminderTreatment');
+  if (remSel) remSel.value = opts.reminderTreatment;
+  const quickSel = getSelect('quickReminderMode');
+  if (quickSel) quickSel.value = opts.quickReminderMode;
 
   document.documentElement.classList.toggle('dark-mode', resolveDark(opts.themeMode));
 
@@ -81,30 +101,38 @@ function renderOptions(opts: ExtensionOptions): void {
 function readControls(): ExtensionOptions {
   const result = {} as Record<string, unknown>;
   for (const key of BOOL_IDS) {
-    result[key] = getInput(key).checked;
+    const el = getInput(key);
+    if (el) result[key] = el.checked;
   }
-  const themeMode = getSelect('themeMode').value as ThemeMode;
-  result.themeMode = themeMode;
-  result.darkMode = themeMode === 'dark';
-  const emailViewMode = getSelect('emailViewMode').value as EmailViewMode;
-  result.emailViewMode = emailViewMode;
-  result.inlineCardExpand = emailViewMode !== 'full';
-  result.reminderTreatment = getSelect('reminderTreatment').value as ReminderTreatment;
-  result.quickReminderMode = getSelect('quickReminderMode').value as QuickReminderMode;
+  result.themeMode = currentThemeMode;
+  result.darkMode = currentThemeMode === 'dark';
+  result.emailViewMode = currentEmailViewMode;
+  result.inlineCardExpand = currentEmailViewMode !== 'full';
+  result.reminderTreatment = (getSelect('reminderTreatment')?.value ?? 'containing-word') as ReminderTreatment;
+  result.quickReminderMode = (getSelect('quickReminderMode')?.value ?? 'gmail-sync') as QuickReminderMode;
   return result as unknown as ExtensionOptions;
 }
 
-function showSaved(msg: string): void {
+function showSaved(msg = 'Saved ✓'): void {
   const el = document.getElementById('save-status');
-  if (el) el.textContent = msg;
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('is-saved');
+  if (saveBadgeTimer !== null) clearTimeout(saveBadgeTimer);
+  saveBadgeTimer = setTimeout(() => {
+    el.textContent = 'Live-synced';
+    el.classList.remove('is-saved');
+    saveBadgeTimer = null;
+  }, 1600);
 }
 
 function setupTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
-  const panels = new Map<string, HTMLElement>([
-    ['settings', document.getElementById('panel-settings') as HTMLElement],
-    ['diagnostics', document.getElementById('panel-diagnostics') as HTMLElement],
-  ]);
+  const panels = new Map<string, HTMLElement>();
+  for (const id of ['settings', 'shortcuts', 'diagnostics']) {
+    const el = document.getElementById(`panel-${id}`);
+    if (el) panels.set(id, el);
+  }
 
   for (const tab of tabs) {
     tab.addEventListener('click', () => {
@@ -129,7 +157,7 @@ function renderDiagnostics(report: DiagnosticsReport): void {
   const list = document.getElementById('diag-list');
   if (!summary || !list) return;
 
-  summary.textContent = `View: ${report.viewTitle} — ${report.passed} ok, ${report.failed} failed, ${report.skipped} skipped`;
+  summary.textContent = `${report.viewTitle} — ${report.passed} ok, ${report.failed} failed, ${report.skipped} skipped`;
   list.replaceChildren();
 
   for (const check of report.checks) {
@@ -161,7 +189,7 @@ async function runGmailDiagnostics(): Promise<void> {
   const list = document.getElementById('diag-list');
   if (!summary || !list) return;
 
-  summary.textContent = 'Checking active Gmail tab...';
+  summary.textContent = 'Checking active Gmail tab…';
   list.replaceChildren();
 
   try {
@@ -184,6 +212,38 @@ async function runGmailDiagnostics(): Promise<void> {
   }
 }
 
+async function commitChange(changedKey?: keyof ExtensionOptions): Promise<void> {
+  const next = readControls();
+
+  if (changedKey === 'classicPreset' && next.classicPreset) {
+    Object.assign(next, CLASSIC_PRESET_VALUES);
+  } else if (changedKey && CLASSIC_PRESET_KEYS.includes(changedKey)) {
+    next.classicPreset = false;
+  }
+
+  const saved = await saveOptions(next);
+  renderOptions(saved);
+  showSaved('Saved ✓');
+}
+
+function setupSegmentedControls(): void {
+  for (const group of document.querySelectorAll<HTMLElement>('[data-seg-for]')) {
+    const key = group.dataset.segFor as 'themeMode' | 'emailViewMode';
+    for (const btn of group.querySelectorAll<HTMLButtonElement>('[data-value]')) {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.value;
+        if (!val) return;
+        if (key === 'themeMode') {
+          currentThemeMode = val as ThemeMode;
+        } else if (key === 'emailViewMode') {
+          currentEmailViewMode = val as EmailViewMode;
+        }
+        void commitChange(key);
+      });
+    }
+  }
+}
+
 async function initPopup(): Promise<void> {
   const badge = document.getElementById('version-badge');
   if (badge && typeof chrome !== 'undefined' && chrome.runtime?.getManifest) {
@@ -191,6 +251,7 @@ async function initPopup(): Promise<void> {
   }
 
   setupTabs();
+  setupSegmentedControls();
   document.getElementById('btn-run-diag')?.addEventListener('click', () => {
     void runGmailDiagnostics();
   });
@@ -200,22 +261,11 @@ async function initPopup(): Promise<void> {
   const customize = document.getElementById('customize-section') as HTMLDetailsElement | null;
   if (customize) customize.open = !initial.classicPreset;
 
-  document.addEventListener('change', async (e) => {
+  document.addEventListener('change', (e) => {
     const target = e.target as HTMLInputElement | HTMLSelectElement | null;
     if (!target?.id?.startsWith('opt-')) return;
-
     const changedKey = target.id.slice('opt-'.length) as keyof ExtensionOptions;
-    const next = readControls();
-
-    if (changedKey === 'classicPreset' && next.classicPreset) {
-      Object.assign(next, CLASSIC_PRESET_VALUES);
-    } else if (CLASSIC_PRESET_KEYS.includes(changedKey)) {
-      next.classicPreset = false;
-    }
-
-    const saved = await saveOptions(next);
-    renderOptions(saved);
-    showSaved('Saved — applied live');
+    void commitChange(changedKey);
   });
 }
 

@@ -27,7 +27,7 @@ div[role='main'] tr.zA.ic-inline-expanded {
   display: none !important;
 }
 
-tr.ic-inline-card-row {
+.ic-inline-card-row {
   display: flex !important;
   width: 100% !important;
   background: transparent !important;
@@ -35,7 +35,7 @@ tr.ic-inline-card-row {
   box-shadow: none !important;
 }
 
-tr.ic-inline-card-row > td {
+.ic-inline-card-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;

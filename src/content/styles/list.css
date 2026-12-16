@@ -211,12 +211,12 @@ div[role='main'] tr.zA {
 }
 
 /* Rounded Material card corners on first & last row of each date group */
-div[role='main'] tr.ic-date-header + tr.zA {
+div[role='main'] .ic-date-header + tr.zA {
   border-top-left-radius: 3px !important;
   border-top-right-radius: 3px !important;
 }
 
-div[role='main'] tr.zA:has(+ tr.ic-date-header),
+div[role='main'] tr.zA:has(+ .ic-date-header),
 div[role='main'] tbody > tr.zA:last-child {
   border-bottom-left-radius: 3px !important;
   border-bottom-right-radius: 3px !important;
@@ -533,8 +533,8 @@ html.ic-hide-row-dates div[role='main'] tr.zA > td.xW.xY {
  * Full-Width Date Group Header Row (Label Left, Trash + Sweep Far Right)
  * ============================================================================ */
 
-/* Gmail styles <tr> in its list as flex; make our date header a full-width flex row */
-tr.ic-date-header {
+/* Full-width flex date header (rendered as <div> so Gmail's tr.rowIndex never shifts) */
+.ic-date-header {
   display: flex !important;
   width: 100% !important;
   background: transparent !important;
@@ -542,7 +542,7 @@ tr.ic-date-header {
   border: none !important;
 }
 
-tr.ic-date-header > td {
+.ic-date-header > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;
@@ -552,7 +552,7 @@ tr.ic-date-header > td {
   box-sizing: border-box !important;
 }
 
-tr.ic-date-header:first-child > td {
+.ic-date-header:first-child > .ic-row-cell {
   padding-top: 10px !important;
 }
 
@@ -572,12 +572,12 @@ tr.ic-date-header:first-child > td {
   letter-spacing: 0.01em;
 }
 
-tr.ic-date-header-pinned .ic-date-label {
+.ic-date-header-pinned .ic-date-label {
   color: var(--ic-color-pin);
   font-weight: 600;
 }
 
-tr.ic-date-header-pinned .ic-date-actions {
+.ic-date-header-pinned .ic-date-actions {
   display: none !important;
 }
 

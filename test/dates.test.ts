@@ -77,13 +77,18 @@ describe('syncDateGroups DOM behavior', () => {
 
     syncDateGroups(DEFAULT_OPTIONS, now);
 
-    const visibleHeaders = document.querySelectorAll('#visible-list > tr.ic-date-header');
+    const visibleHeaders = document.querySelectorAll('#visible-list > .ic-date-header');
     expect(visibleHeaders).toHaveLength(2);
     expect(visibleHeaders[0].getAttribute('data-ic-date-label')).toBe('Today');
     expect(visibleHeaders[1].getAttribute('data-ic-date-label')).toBe('Yesterday');
 
     // Hidden Gmail view pane was NOT touched
-    expect(document.querySelectorAll('#hidden-list > tr.ic-date-header')).toHaveLength(0);
+    expect(document.querySelectorAll('#hidden-list > .ic-date-header')).toHaveLength(0);
+
+    // Date headers must be <div>s so Gmail's tr.rowIndex is NEVER shifted
+    const visibleRows = document.querySelectorAll<HTMLTableRowElement>('#visible-list > tr.zA');
+    expect(visibleRows[0].rowIndex).toBe(0);
+    expect(visibleRows[1].rowIndex).toBe(1);
   });
 
   it('sweep selects only unstarred rows in the date group and clicks Archive', () => {

@@ -150,7 +150,7 @@ function actOnUnpinnedGroup(
   }
 }
 
-function createDateHeaderRow(label: string): HTMLTableRowElement {
+function createDateHeaderRow(label: string): HTMLElement {
   const sweepBtn = createEl(
     'button',
     'ic-group-btn ic-sweep-btn',
@@ -176,9 +176,9 @@ function createDateHeaderRow(label: string): HTMLTableRowElement {
   const labelEl = createEl('span', 'ic-date-label', {}, [label]);
   const actionsEl = createEl('div', 'ic-date-actions', {}, [trashBtn, sweepBtn]);
   const inner = createEl('div', 'ic-date-header-inner', {}, [labelEl, actionsEl]);
-  const td = createEl('td', '', { colspan: '99' }, [inner]);
+  const td = createEl('div', 'ic-row-cell', {}, [inner]);
   const tr = createEl(
-    'tr',
+    'div',
     label === DATE_LABELS.PINNED ? `${DATE_HEADER_CLASS} ic-date-header-pinned` : DATE_HEADER_CLASS,
     {
       'data-ic-owned': 'true',
@@ -207,7 +207,7 @@ function createDateHeaderRow(label: string): HTMLTableRowElement {
 }
 
 export function clearDateHeaders(): void {
-  for (const header of document.querySelectorAll(`tr.${DATE_HEADER_CLASS}`)) {
+  for (const header of document.querySelectorAll(`.${DATE_HEADER_CLASS}`)) {
     header.remove();
   }
 }
@@ -275,7 +275,7 @@ export function syncDateGroups(options: ExtensionOptions, now = new Date()): voi
     }
 
     // Remove any orphaned consecutive or trailing date headers in this tbody
-    const headers = Array.from(tbody.querySelectorAll<HTMLElement>(`:scope > tr.${DATE_HEADER_CLASS}`));
+    const headers = Array.from(tbody.querySelectorAll<HTMLElement>(`:scope > .${DATE_HEADER_CLASS}`));
     for (const h of headers) {
       const next = h.nextElementSibling;
       if (!next || next.classList.contains(DATE_HEADER_CLASS)) {

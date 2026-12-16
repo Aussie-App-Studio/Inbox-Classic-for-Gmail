@@ -26,7 +26,7 @@ html.ic-dark-mode .ic-reminder-badge {
   color: #8ab4f8;
 }
 
-tr.ic-local-reminder-row {
+.ic-local-reminder-row {
   display: flex !important;
   width: 100% !important;
   background-color: var(--ic-surface) !important;
@@ -37,7 +37,7 @@ tr.ic-local-reminder-row {
     0 2px 4px rgba(0, 0, 0, 0.18) !important;
 }
 
-tr.ic-local-reminder-row > td {
+.ic-local-reminder-row > .ic-row-cell {
   display: block !important;
   flex: 1 1 100% !important;
   width: 100% !important;

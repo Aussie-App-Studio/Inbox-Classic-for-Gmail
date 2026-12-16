@@ -216,8 +216,8 @@ export function syncNowShelf(onMutate?: () => void): void {
     [createEl('span', 'ic-now-shelf-label', {}, ['NOW']), ...cards],
   );
 
-  const tr = createEl('tr', SHELF_ROW_CLASS, { 'data-ic-owned': 'true' }, [
-    createEl('td', '', { colspan: '99' }, [shelf]),
+  const tr = createEl('div', SHELF_ROW_CLASS, { 'data-ic-owned': 'true' }, [
+    createEl('div', 'ic-row-cell', {}, [shelf]),
   ]);
   for (const type of ['mousedown', 'mouseup'] as const) {
     tr.addEventListener(type, (e) => e.stopPropagation());

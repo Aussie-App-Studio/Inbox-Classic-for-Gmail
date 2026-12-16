@@ -56,7 +56,7 @@ type ActiveCardMode = 'inline' | 'side';
 let bound = false;
 let activeSourceRow: HTMLElement | null = null;
 let activeMode: ActiveCardMode | null = null;
-let activeCardRow: HTMLTableRowElement | null = null;
+let activeCardRow: HTMLElement | null = null;
 let activeSidePane: HTMLElement | null = null;
 let prefetchTimer: ReturnType<typeof setTimeout> | null = null;
 let inlineCloseTimer: ReturnType<typeof setTimeout> | null = null;
@@ -1222,9 +1222,9 @@ function openInlineAccordion(row: HTMLElement, legacyId: string): void {
 
   const built = buildConversationCard(row, legacyId, 'inline');
   const animWrap = createEl('div', 'ic-inline-card-anim', {}, [built.card]);
-  const td = createEl('td', '', { colspan: '99' }, [animWrap]);
+  const td = createEl('div', 'ic-row-cell', {}, [animWrap]);
   const cardRow = createEl(
-    'tr',
+    'div',
     INLINE_ROW_CLASS,
     { 'data-ic-owned': 'true', 'data-ic-thread-id': legacyId },
     [td],
@@ -1354,12 +1354,10 @@ export function syncEmailViewMode(mode: EmailViewMode): void {
   }
 }
 
-function hasInjectedRowBefore(row: HTMLElement): boolean {
-  if (row.hasAttribute('data-ic-bundle-label')) return true;
-  for (let prev = row.previousElementSibling; prev; prev = prev.previousElementSibling) {
-    if (prev.getAttribute('data-ic-owned') === 'true') return true;
-  }
-  return false;
+function wasRowReorderedByBundle(row: HTMLElement): boolean {
+  // All extension headers/bundles/cards are <div> elements so they never shift tr.rowIndex.
+  // Only expanded bundle members physically moved inside tbody can have a shifted rowIndex.
+  return row.hasAttribute('data-ic-bundle-member-open');
 }
 
 export function bindInlineCardExpand(getOptions: () => ExtensionOptions): void {
@@ -1403,7 +1401,7 @@ export function bindInlineCardExpand(getOptions: () => ExtensionOptions): void {
         const openInNativeGmail =
           mode === 'full' || (mode === 'smart' && isLikelyHumanEmail(row));
 
-        if (!openInNativeGmail || hasInjectedRowBefore(row)) {
+        if (!openInNativeGmail || wasRowReorderedByBundle(row)) {
           e.stopPropagation();
           e.stopImmediatePropagation();
         }
@@ -1429,10 +1427,9 @@ export function bindInlineCardExpand(getOptions: () => ExtensionOptions): void {
         mode === 'full' || (mode === 'smart' && isLikelyHumanEmail(row));
 
       if (openInNativeGmail) {
-        // Gmail resolves native row clicks by tr.rowIndex in tbody, which shifts whenever
-        // date headers, bundle rows, or inline cards are injected above the clicked row.
-        // Route directly by data-legacy-thread-id so the exact clicked email always opens.
-        if (hasInjectedRowBefore(row)) {
+        // Only intercept if this row was physically moved by an expanded bundle;
+        // normal rows keep their exact native tr.rowIndex because all injected headers are <div>s.
+        if (wasRowReorderedByBundle(row)) {
           e.preventDefault();
           e.stopPropagation();
           e.stopImmediatePropagation();

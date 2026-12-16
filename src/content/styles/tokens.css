@@ -130,7 +130,7 @@ html[data-ic-view='settings'] {
   .ic-drawer-panel,
   .ic-bundle-menu,
   tr.zA,
-  tr.ic-bundle-row {
+  .ic-bundle-row {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
   }

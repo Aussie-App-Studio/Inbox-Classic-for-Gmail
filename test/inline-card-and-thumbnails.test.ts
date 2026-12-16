@@ -170,7 +170,7 @@ describe('inline card uncollapse & photo attachment thumbnails', () => {
 
     getExpandedBundles();
     syncBundles(DEFAULT_OPTIONS, () => {});
-    document.querySelector<HTMLElement>('tr.ic-bundle-row')?.click();
+    document.querySelector<HTMLElement>('.ic-bundle-row')?.click();
     syncBundles(DEFAULT_OPTIONS, () => {});
 
     const b1 = document.getElementById('b1')!;
@@ -491,14 +491,17 @@ describe('inline card uncollapse & photo attachment thumbnails', () => {
     expect(isLikelyHumanEmail(document.getElementById('otp')!)).toBe(false);
   });
 
-  it('routes native Gmail clicks by exact legacyThreadId when injected headers precede the row', () => {
+  it('preserves exact native tr.rowIndex under <div> headers and routes reordered bundle members by legacyThreadId', () => {
     window.location.hash = '#inbox/FMfcgzQjhSwZkrTVKbrFszdlxXjsQSGd';
     document.body.innerHTML = `
       <div role="main">
         <table><tbody class="F cf zt">
-          <tr class="ic-date-header" data-ic-owned="true"><td colspan="99">Today</td></tr>
-          <tr class="ic-date-header" data-ic-owned="true"><td colspan="99">This month</td></tr>
-          <tr class="zA" id="retreat" data-legacy-thread-id="thread-retreat-exact">
+          <div class="ic-date-header" data-ic-owned="true"><div class="ic-row-cell">Today</div></div>
+          <tr class="zA" id="top-email" data-legacy-thread-id="thread-top-exact">
+            <td class="yX"><span class="yP" email="alex@example.org">Alex</span></td>
+            <td class="a4W"><span class="y6">Top Email</span></td>
+          </tr>
+          <tr class="zA" id="retreat" data-ic-bundle-member-open="true" data-legacy-thread-id="thread-retreat-exact">
             <td class="yX">
               <span class="yP" email="anita@example.org">Anita</span>,
               <span class="yP" email="taylor@example.com">me</span>
@@ -509,6 +512,10 @@ describe('inline card uncollapse & photo attachment thumbnails', () => {
       </div>
     `;
 
+    // Because ic-date-header is a <div>, the top email keeps rowIndex === 0 (native Gmail click works!)
+    const topEmail = document.querySelector<HTMLTableRowElement>('#top-email')!;
+    expect(topEmail.rowIndex).toBe(0);
+
     const tbody = document.querySelector('tbody')!;
     const nativeGmailEventSpy = vi.fn();
     tbody.addEventListener('mousedown', nativeGmailEventSpy);
@@ -517,12 +524,19 @@ describe('inline card uncollapse & photo attachment thumbnails', () => {
 
     bindInlineCardExpand(() => ({ ...DEFAULT_OPTIONS, emailViewMode: 'smart' }));
 
-    const subjectCell = document.querySelector<HTMLElement>('#retreat .y6')!;
-    for (const type of ['mousedown', 'mouseup', 'click'] as const) {
-      subjectCell.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button: 0 }));
-    }
+    // Clicking a normal human email lets Gmail's native handler run with exact rowIndex === 0
+    topEmail.querySelector<HTMLElement>('.y6')!.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }),
+    );
+    expect(nativeGmailEventSpy).toHaveBeenCalledTimes(1);
 
-    // Must block Gmail's shifted rowIndex mousedown/mouseup/click handlers and open the exact clicked thread ID
+    nativeGmailEventSpy.mockClear();
+
+    // Clicking a reordered expanded-bundle member blocks Gmail's rowIndex handler and routes by exact legacyId
+    const retreatCell = document.querySelector<HTMLElement>('#retreat .y6')!;
+    for (const type of ['mousedown', 'mouseup', 'click'] as const) {
+      retreatCell.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button: 0 }));
+    }
     expect(nativeGmailEventSpy).not.toHaveBeenCalled();
     expect(window.location.hash).toBe('#inbox/thread-retreat-exact');
   });

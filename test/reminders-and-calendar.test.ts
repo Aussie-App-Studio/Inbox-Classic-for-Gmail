@@ -60,7 +60,7 @@ describe('hybrid reminders & calendar cards', () => {
     expect(getLocalReminders().length).toBeGreaterThanOrEqual(1);
 
     syncReminders(DEFAULT_OPTIONS, () => {});
-    const row = document.querySelector('tr.ic-local-reminder-row');
+    const row = document.querySelector('.ic-local-reminder-row');
     expect(row).not.toBeNull();
     expect(row?.textContent).toContain('Pay electricity bill');
 
